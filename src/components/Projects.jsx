@@ -4,52 +4,41 @@ import { motion } from 'framer-motion';
 
 const projects = [
   {
-    title: "DESH EduHub – Educational Resource Platform",
-    description: "High-performance, ad-free educational web platform providing seamless 1-click access to past papers and study materials for Sri Lankan students.",
+    title: "DESH Digital Hub",
+    description: "Built and shipped DESH Digital Hub v2.6, a PWA for client acquisition, retail POS and billing, serving 100+ clients and ~250 invoices/month.",
     contributions: [
-      { label: "Backend & PDF Pipeline", text: "Engineered an automated backend pipeline using Node.js and pdf-lib to dynamically modify PDFs on the fly, seamlessly appending branded promotional pages before uploading directly to Cloudflare R2 object storage." },
-      { label: "PWA & UI/UX", text: "Designed a responsive dark-themed UI utilizing Tailwind CSS with modern glassmorphism elements, optimized as a Progressive Web App (PWA) with instant online viewing and high-speed downloading." }
+      { label: "Offline POS & WhatsApp Delivery", text: "Offline-capable POS (~25 transactions/day) with PDF + thermal-receipt invoices and WhatsApp delivery; achieved sub-second edge response times at ~99.9% uptime." },
+      { label: "Client-Side Media Compression", text: "Achieved 70%+ smaller media uploads via client-side WebP compression to Cloudflare R2." },
+      { label: "Workers AI Integration", text: "Integrated Cloudflare Workers AI models (Llama 3.1 8B, FLUX.1 Schnell), cutting social post creation from ~1 hour to 2-3 minutes." }
     ],
-    tech: ["Next.js (App Router)", "React", "Tailwind CSS", "Supabase", "Cloudflare R2", "pdf-lib", "Vercel"],
-    link: "https://desh.s.gy/edu-hub",
-    badge: "Featured Platform",
+    tech: ["React 19", "Tailwind", "Supabase", "Cloudflare Workers", "Workers AI", "Cloudflare R2", "Vite PWA", "GitHub Actions"],
+    link: "https://deshan-h.github.io/desh-digital-hub/",
+    badge: "Featured PWA",
     colSpan: "lg:col-span-3"
   },
   {
-    title: "Curfox Courier Management System",
-    description: "Enterprise-grade multi-tenant logistics platform engineered to maximize delivery dispatch efficiency and real-time operations at scale.",
+    title: "DESH EduHub – Educational Resource Platform",
+    description: "Educational web platform providing 1-click access to past papers and study materials for Sri Lankan students.",
     contributions: [
-      { label: "Database Scaling", text: "Re-architected a high-volume 50M+ record multi-tenant database using table partitioning, composite indexing, and Redis queue-based asynchronous processing, drastically cutting query latency and server costs." },
-      { label: "Real-Time Tracking", text: "Engineered a WebSocket-driven real-time parcel tracking and automated rider dispatch system using Laravel and Vue.js, providing live operational visibility for merchants and end customers." },
-      { label: "DevOps & Reliability", text: "Managed automated zero-downtime deployment pipelines via Jenkins across Linux environments, utilizing Sentry and Huawei Cloud for proactive error tracking and performance tuning." }
+      { label: "Automated PDF Pipeline", text: "Built a pipeline using pdf-lib that appends branded pages to PDFs and uploads directly to Cloudflare R2 object storage." },
+      { label: "Student Reach & Downloads", text: "Serving 5-6 new students and 10-20 paper downloads per day with fast cloud delivery." }
+    ],
+    tech: ["Supabase", "Cloudflare R2", "pdf-lib", "Vercel"],
+    link: "https://desh.s.gy/edu-hub",
+    badge: "Featured Platform",
+    colSpan: "lg:col-span-2"
+  },
+  {
+    title: "Curfox Courier Management System",
+    description: "Multi-tenant logistics platform engineered to support delivery dispatch operations and real-time tracking.",
+    contributions: [
+      { label: "Database Optimization", text: "Cut load time for all orders on a 50M+ row MySQL database with 6-7 tenants from 15s to 4s (73% faster) using table partitioning, composite indexes, raw-SQL refactors and Redis-queued async jobs." },
+      { label: "Real-Time Tracking & Dispatch", text: "Shipped real-time parcel tracking and automated rider dispatch for 2,000+ merchants and 20,000+ deliveries, cutting support queries by 40% (Laravel, Vue.js, WebSockets)." },
+      { label: "CI/CD & Monitoring", text: "Owned Jenkins CI/CD pipelines across Linux staging and production environments, cutting bug-resolution time by 40% using Huawei Cloud, Sentry, and Microsoft Clarity." }
     ],
     tech: ["Laravel", "Vue.js", "MySQL", "Redis", "Jenkins", "WebSockets"],
     link: "https://demo.office.curfox.com/",
-    badge: "Enterprise Project",
-    colSpan: "lg:col-span-2"
-  },
-  {
-    title: "Business Website & POS Admin Dashboard – DESH Digital Hub",
-    description: "Modern SPA and custom POS platform delivered for a commercial print shop and IT service center.",
-    contributions: [
-      { label: "Real-Time POS", text: "Built a secure, real-time POS admin dashboard using Firebase, enabling live sales tracking, inventory oversight, and financial reporting." },
-      { label: "Automated Deployments", text: "Automated deployment pipelines with GitHub Actions and integrated WhatsApp-based digital billing to streamline customer transactions." }
-    ],
-    tech: ["React.js", "Tailwind CSS", "Firebase", "GitHub Actions"],
-    link: "https://deshan-h.github.io/desh-digital-hub/",
-    badge: "Freelance Project",
-    colSpan: "lg:col-span-2"
-  },
-  {
-    title: "Advanced Expense & Finance Tracker",
-    description: "High-performance SPA for personal and business financial management with interactive analytics.",
-    contributions: [
-      { label: "UI & Visualizations", text: "Architected a scalable component structure using custom React hooks and interactive Recharts data visualizations." },
-      { label: "Performance Tuning", text: "Improved load performance through route-level code splitting and built a simulated real-time POS sync feature." }
-    ],
-    tech: ["React.js", "Vite", "Tailwind CSS", "Recharts"],
-    link: "https://deshan-h.github.io/expense-tracker/",
-    badge: "Personal Project",
+    badge: "Logistics Platform",
     colSpan: "lg:col-span-2"
   },
   {
@@ -58,7 +47,7 @@ const projects = [
     contributions: [
       { label: "Architecture", text: "Designed full modules for student enrollment, course scheduling architecture, and real-time attendance logging." }
     ],
-    tech: ["Laravel", "Inertia.js", "Vue.js", "MySQL"],
+    tech: ["Laravel", "Vue.js", "MySQL"],
     link: "#",
     badge: "Self-Learning Project",
     colSpan: "lg:col-span-1"

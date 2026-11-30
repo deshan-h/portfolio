@@ -5,28 +5,20 @@ import {
   Layers, 
   Database, 
   Cloud, 
-  Wrench, 
   Sparkles, 
-  Palette,
   Terminal,
-  BrainCircuit,
   Zap
 } from 'lucide-react';
 import { 
   SiPhp, 
   SiNodedotjs, 
   SiJavascript, 
-  SiCplusplus,
+  SiTypescript,
   SiLaravel, 
   SiVuedotjs, 
-  SiNextdotjs,
-  SiInertia, 
   SiReact, 
   SiTailwindcss, 
-  SiSocketdotio, 
   SiHtml5,
-  SiSass,
-  SiShadcnui,
   SiMysql, 
   SiPostgresql, 
   SiSupabase,
@@ -43,20 +35,13 @@ import {
   SiGit, 
   SiSentry, 
   SiFigma, 
-  SiMiro, 
   SiClickup,
   SiGoogle, 
   SiOpenai, 
   SiAnthropic, 
-  SiGooglegemini, 
   SiGithubcopilot 
 } from 'react-icons/si';
-import { FaJava, FaCss3Alt, FaMicrosoft } from 'react-icons/fa6';
-import { 
-  TbBrandAdobePhotoshop, 
-  TbBrandAdobePremier, 
-  TbBrandAdobeAfterEffect 
-} from 'react-icons/tb';
+import { FaCss3Alt } from 'react-icons/fa6';
 
 const coreCompetencies = [
   "Full-Stack Development",
@@ -72,14 +57,15 @@ const coreCompetencies = [
 
 const skillCategories = [
   {
-    title: "Programming Languages",
+    title: "Languages",
     icon: <Code2 className="w-5 h-5" />,
     skills: [
       { name: "PHP", icon: SiPhp, color: "text-[#777BB4]" },
-      { name: "JavaScript", icon: SiJavascript, color: "text-[#F7DF1E]" },
-      { name: "Node.js", icon: SiNodedotjs, color: "text-[#5FA04E]", tag: "Familiar" },
-      { name: "Java", icon: FaJava, color: "text-[#ED8B00]", tag: "Academic" },
-      { name: "C++", icon: SiCplusplus, color: "text-[#00599C]", tag: "Academic" }
+      { name: "JavaScript (ES6+)", icon: SiJavascript, color: "text-[#F7DF1E]" },
+      { name: "TypeScript (basic)", icon: SiTypescript, color: "text-[#3178C6]" },
+      { name: "SQL", icon: Database, color: "text-sky-400" },
+      { name: "HTML5", icon: SiHtml5, color: "text-[#E34F26]" },
+      { name: "CSS3", icon: FaCss3Alt, color: "text-[#1572B6]" }
     ],
     color: "text-blue-400",
     bg: "bg-blue-500/10",
@@ -88,20 +74,15 @@ const skillCategories = [
     topGradient: "from-blue-500 via-indigo-500 to-transparent"
   },
   {
-    title: "Frameworks & Libraries",
+    title: "Frameworks",
     icon: <Layers className="w-5 h-5" />,
     skills: [
       { name: "Laravel", icon: SiLaravel, color: "text-[#FF2D20]" },
       { name: "Vue.js", icon: SiVuedotjs, color: "text-[#4FC08D]" },
-      { name: "React.js", icon: SiReact, color: "text-[#61DAFB]" },
-      { name: "Next.js", icon: SiNextdotjs, color: "text-slate-100", tag: "App Router" },
+      { name: "React", icon: SiReact, color: "text-[#61DAFB]" },
+      { name: "Node.js (basic)", icon: SiNodedotjs, color: "text-[#5FA04E]" },
       { name: "Tailwind CSS", icon: SiTailwindcss, color: "text-[#06B6D4]" },
-      { name: "shadcn/ui", icon: SiShadcnui, color: "text-slate-100" },
-      { name: "HTML5", icon: SiHtml5, color: "text-[#E34F26]" },
-      { name: "CSS3", icon: FaCss3Alt, color: "text-[#1572B6]" },
-      { name: "SCSS", icon: SiSass, color: "text-[#CC6699]" },
-      { name: "Inertia.js", icon: SiInertia, color: "text-[#9553E9]", tag: "Familiar" },
-      { name: "WebSockets", icon: SiSocketdotio, color: "text-[#25C2A0]", tag: "Integrated" }
+      { name: "REST APIs", icon: Code2, color: "text-indigo-400" }
     ],
     color: "text-emerald-400",
     bg: "bg-emerald-500/10",
@@ -110,15 +91,17 @@ const skillCategories = [
     topGradient: "from-emerald-500 via-teal-500 to-transparent"
   },
   {
-    title: "Databases, Caching & Cloud Storage",
+    title: "Data & Cloud",
     icon: <Database className="w-5 h-5" />,
     skills: [
       { name: "MySQL", icon: SiMysql, color: "text-[#4479A1]" },
       { name: "PostgreSQL", icon: SiPostgresql, color: "text-[#4169E1]" },
-      { name: "Supabase", icon: SiSupabase, color: "text-[#3ECF8E]" },
       { name: "Redis", icon: SiRedis, color: "text-[#DC382D]" },
-      { name: "Firebase (Auth, Firestore)", icon: SiFirebase, color: "text-[#FFCA28]" },
-      { name: "Cloudflare R2", icon: SiCloudflare, color: "text-[#F38020]" }
+      { name: "Supabase", icon: SiSupabase, color: "text-[#3ECF8E]" },
+      { name: "Firebase", icon: SiFirebase, color: "text-[#FFCA28]" },
+      { name: "Cloudflare Workers / R2 / Workers AI", icon: SiCloudflare, color: "text-[#F38020]" },
+      { name: "DigitalOcean", icon: SiDigitalocean, color: "text-[#0080FF]" },
+      { name: "Huawei Cloud", icon: SiHuawei, color: "text-[#C7000B]" }
     ],
     color: "text-amber-400",
     bg: "bg-amber-500/10",
@@ -127,16 +110,18 @@ const skillCategories = [
     topGradient: "from-amber-500 via-orange-500 to-transparent"
   },
   {
-    title: "DevOps & Cloud Infrastructure",
+    title: "DevOps & Tools",
     icon: <Cloud className="w-5 h-5" />,
     skills: [
       { name: "Jenkins", icon: SiJenkins, color: "text-[#D24939]" },
-      { name: "GitHub Actions", icon: SiGithubactions, color: "text-[#2088FF]", tag: "CI/CD" },
+      { name: "GitHub Actions", icon: SiGithubactions, color: "text-[#2088FF]" },
+      { name: "Linux", icon: SiLinux, color: "text-[#FCC624]" },
+      { name: "Terminus", icon: SiTermius, color: "text-[#00D2FF]" },
+      { name: "Git", icon: SiGit, color: "text-[#F05032]" },
+      { name: "Sentry", icon: SiSentry, color: "text-[#FF4081]" },
       { name: "Vercel", icon: SiVercel, color: "text-slate-100" },
-      { name: "Linux Server", icon: SiLinux, color: "text-[#FCC624]", tag: "Admin" },
-      { name: "DigitalOcean", icon: SiDigitalocean, color: "text-[#0080FF]" },
-      { name: "Huawei Cloud", icon: SiHuawei, color: "text-[#C7000B]", tag: "Monitored" },
-      { name: "Terminus", icon: SiTermius, color: "text-[#00D2FF]" }
+      { name: "Figma", icon: SiFigma, color: "text-[#F24E1E]" },
+      { name: "ClickUp", icon: SiClickup, color: "text-[#7B68EE]" }
     ],
     color: "text-cyan-400",
     bg: "bg-cyan-500/10",
@@ -145,55 +130,20 @@ const skillCategories = [
     topGradient: "from-cyan-500 via-sky-500 to-transparent"
   },
   {
-    title: "Tools & Analytics",
-    icon: <Wrench className="w-5 h-5" />,
-    skills: [
-      { name: "Git", icon: SiGit, color: "text-[#F05032]" },
-      { name: "Sentry", icon: SiSentry, color: "text-[#FF4081]" },
-      { name: "ClickUp", icon: SiClickup, color: "text-[#7B68EE]", tag: "Power User" },
-      { name: "Microsoft Clarity", icon: FaMicrosoft, color: "text-[#00A4EF]", tag: "Analytics" },
-      { name: "Figma", icon: SiFigma, color: "text-[#F24E1E]", tag: "Inspect & Assets" },
-      { name: "Miro", icon: SiMiro, color: "text-[#FFD02F]", tag: "Workflows" }
-    ],
-    color: "text-orange-400",
-    bg: "bg-orange-500/10",
-    border: "border-orange-500/20 group-hover:border-orange-500/40",
-    glow: "group-hover:shadow-[0_0_30px_rgba(249,115,22,0.15)]",
-    topGradient: "from-orange-500 via-rose-500 to-transparent"
-  },
-  {
-    title: "AI-Assisted Development",
+    title: "AI Tooling",
     icon: <Sparkles className="w-5 h-5" />,
     skills: [
-      { name: "Google Antigravity Pro", icon: SiGoogle, color: "text-[#4285F4]" },
-      { name: "Cursor Pro", icon: Terminal, color: "text-[#00E5FF]" },
-      { name: "ChatGPT Pro", icon: SiOpenai, color: "text-[#10A37F]" },
-      { name: "Gemini", icon: SiGooglegemini, color: "text-[#8E75FF]" },
       { name: "GitHub Copilot", icon: SiGithubcopilot, color: "text-[#A855F7]" },
-      { name: "Claude AI", icon: SiAnthropic, color: "text-[#D97757]", tag: "Exploring" },
-      { name: "Google AI Studio", icon: SiGoogle, color: "text-[#EA4335]", tag: "Familiar" },
-      { name: "DeepSeek", icon: BrainCircuit, color: "text-[#3B82F6]", tag: "Exploring" }
+      { name: "Cursor", icon: Terminal, color: "text-[#00E5FF]" },
+      { name: "Google Antigravity", icon: SiGoogle, color: "text-[#4285F4]" },
+      { name: "Claude", icon: SiAnthropic, color: "text-[#D97757]" },
+      { name: "ChatGPT", icon: SiOpenai, color: "text-[#10A37F]" }
     ],
     color: "text-purple-400",
     bg: "bg-purple-500/10",
     border: "border-purple-500/20 group-hover:border-purple-500/40",
     glow: "group-hover:shadow-[0_0_30px_rgba(168,85,247,0.15)]",
     topGradient: "from-purple-500 via-fuchsia-500 to-transparent"
-  },
-  {
-    title: "Design & Multimedia",
-    icon: <Palette className="w-5 h-5" />,
-    skills: [
-      { name: "Adobe Photoshop", icon: TbBrandAdobePhotoshop, color: "text-[#31A8FF]" },
-      { name: "Premiere Pro", icon: TbBrandAdobePremier, color: "text-[#EA77FF]" },
-      { name: "After Effects", icon: TbBrandAdobeAfterEffect, color: "text-[#D291FF]", tag: "Familiar" },
-      { name: "UI/UX Prototyping", icon: Palette, color: "text-[#FF7262]", tag: "Familiar" }
-    ],
-    color: "text-pink-400",
-    bg: "bg-pink-500/10",
-    border: "border-pink-500/20 group-hover:border-pink-500/40",
-    glow: "group-hover:shadow-[0_0_30px_rgba(236,72,153,0.15)]",
-    topGradient: "from-pink-500 via-rose-500 to-transparent"
   }
 ];
 
@@ -213,28 +163,6 @@ export default function TechnicalArsenal() {
     visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
   };
 
-  const getTagBadgeClass = (tag) => {
-    switch (tag) {
-      case 'Power User':
-        return 'bg-purple-500/15 text-purple-300 border-purple-500/30';
-      case 'CI/CD':
-        return 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
-      case 'Academic':
-        return 'bg-blue-500/15 text-blue-300 border-blue-500/30';
-      case 'Inspect & Assets':
-      case 'Workflows':
-        return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
-      case 'Integrated':
-      case 'Analytics':
-      case 'Monitored':
-        return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
-      case 'Exploring':
-        return 'bg-pink-500/15 text-pink-300 border-pink-500/30';
-      default:
-        return 'bg-slate-800/80 text-slate-400 border-slate-700/60';
-    }
-  };
-
   return (
     <section id="skills" className="space-y-10">
       {/* Header and Core Competencies */}
@@ -244,7 +172,7 @@ export default function TechnicalArsenal() {
             Technical Arsenal
           </h2>
           <p className="text-slate-400 text-sm md:text-base mt-2 max-w-2xl mx-auto sm:mx-0">
-            Battle-tested production technologies, core frameworks, and specialized tools I leverage to build scalable software.
+            Battle-tested production technologies, core frameworks, and specialized tools I leverage to build web platforms and systems.
           </p>
         </div>
 
@@ -303,7 +231,7 @@ export default function TechnicalArsenal() {
               </span>
             </div>
             
-            {/* Skills Pills: Starts directly under header with zero empty space */}
+            {/* Skills Pills */}
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
               {category.skills.map((skill, sIdx) => {
                 const IconComponent = skill.icon;
@@ -314,11 +242,6 @@ export default function TechnicalArsenal() {
                   >
                     <IconComponent className={`w-4 h-4 ${skill.color} shrink-0 transition-transform duration-200 group-hover/chip:scale-115`} />
                     <span className="tracking-wide">{skill.name}</span>
-                    {skill.tag && (
-                      <span className={`text-[10px] font-semibold tracking-wide px-1.5 py-0.5 rounded-md border ${getTagBadgeClass(skill.tag)}`}>
-                        {skill.tag}
-                      </span>
-                    )}
                   </span>
                 );
               })}

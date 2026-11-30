@@ -88,7 +88,7 @@ export default function Education() {
                         <h5 className="font-bold text-white text-base">Full-Stack Product Engineering Bootcamp</h5>
                         <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/40">Ongoing</span>
                       </div>
-                      <p className="text-sm text-slate-400">STEMLink • Advanced Software Architecture & Scalable Product Delivery</p>
+                      <p className="text-sm text-slate-400">STEMLink • Full-Stack Product Engineering (React and Node.js)</p>
                     </div>
                   </div>
                 </div>

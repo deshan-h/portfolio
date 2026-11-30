@@ -60,25 +60,25 @@ export default function Experience() {
             <motion.div variants={item} className="relative pl-8">
               <div className="absolute w-4 h-4 bg-purple-400 rounded-full -left-[8.5px] top-6 shadow-[0_0_10px_rgba(168,85,247,0.8)]"></div>
               <div className="bg-slate-900 border border-slate-800 hover:border-purple-500/50 transition-colors p-6 rounded-xl shadow-[0_0_15px_rgba(168,85,247,0.15)] hover:shadow-[0_0_25px_rgba(168,85,247,0.25)]">
-                <h4 className="text-xl font-bold bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">Freelance Full-Stack Software Engineer</h4>
+                <h4 className="text-xl font-bold bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">Freelance Full-Stack Engineer</h4>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 mt-2 mb-4">
                   <span className="text-slate-300 font-medium text-sm">DESH Digital Hub</span>
                   <span className="hidden sm:block text-slate-600">•</span>
-                  <span className="text-slate-400 text-sm">Mar 2025 - Present</span>
+                  <span className="text-slate-400 text-sm">Mar 2025 - Present (part-time until Aug 2026)</span>
                 </div>
                 <div className="text-slate-400 text-sm md:text-base leading-relaxed space-y-3 mt-4">
                   <ul className="space-y-2.5">
                     <li className="flex items-start gap-2.5">
                       <span className="text-purple-400 font-bold mt-0.5">▹</span>
-                      <span>Architect and deliver custom web applications, enterprise POS dashboards, and scalable digital platforms (including <strong>DESH EduHub</strong>) using Next.js, React.js, Laravel, Supabase, and Cloudflare R2.</span>
+                      <span>Built and shipped DESH Digital Hub v2.6, a PWA for client acquisition, retail POS and billing, serving 100+ clients and ~250 invoices/month.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="text-purple-400 font-bold mt-0.5">▹</span>
-                      <span>Engineer automated CI/CD pipelines (GitHub Actions, Vercel) and serverless backend workflows, ensuring high uptime, fast content delivery, and optimal performance across live production systems.</span>
+                      <span>Achieved sub-second edge response times at ~99.9% uptime with serverless workflows on Cloudflare Workers, R2 and Supabase Realtime.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="text-purple-400 font-bold mt-0.5">▹</span>
-                      <span>Build and manage direct B2B client relationships, translating complex business requirements into scalable full-stack solutions from conception through deployment.</span>
+                      <span>Delivered custom web systems, portfolio sites and web pages for B2B clients.</span>
                     </li>
                   </ul>
                 </div>
@@ -90,76 +90,37 @@ export default function Experience() {
               <div className="bg-slate-900 border border-slate-800 hover:border-cyan-500/50 transition-colors p-6 rounded-xl shadow-[0_0_15px_rgba(6,182,212,0.15)] hover:shadow-[0_0_25px_rgba(6,182,212,0.25)]">
                 <h4 className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Associate Software Engineer</h4>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 mt-2 mb-4">
-                  <span className="text-slate-300 font-medium text-sm">Parallax Technologies (Pvt) Ltd.</span>
+                  <span className="text-slate-300 font-medium text-sm">Parallax Technologies (Curfox platform, ~10 engineers)</span>
                   <span className="hidden sm:block text-slate-600">•</span>
-                  <span className="text-slate-400 text-sm">Aug 2024 - Aug 2026</span>
+                  <span className="text-slate-400 text-sm">Feb 2023 - Aug 2026</span>
                 </div>
                 <div className="text-slate-400 text-sm md:text-base leading-relaxed space-y-3 mt-4">
-                  <p className="font-medium text-slate-300 mb-2">Key Contributions & Achievements:</p>
                   <ul className="space-y-2.5">
                     <li className="flex items-start gap-2.5">
                       <span className="text-cyan-500 font-bold mt-0.5">▹</span>
-                      <span>Led full-stack development of the <strong>Curfox Courier Management System</strong>, an enterprise logistics platform built on Laravel and Vue.js, supporting real-time delivery operations.</span>
+                      <span>Cut load time for all orders on a 50M+ row MySQL database with 6-7 tenants from 15s to 4s (73% faster) using table partitioning, composite indexes, raw-SQL refactors and Redis-queued async jobs.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="text-cyan-500 font-bold mt-0.5">▹</span>
-                      <span>Re-architected a 50M+ record multi-tenant database implementing indexing, partitioning, queue-based processing, and raw SQL refactoring, significantly reducing query latency and infrastructure costs.</span>
+                      <span>Shipped real-time parcel tracking and automated rider dispatch for 2,000+ merchants and 20,000+ deliveries, cutting support queries by 40% (Laravel, Vue.js, WebSockets).</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="text-cyan-500 font-bold mt-0.5">▹</span>
-                      <span>Implemented WebSocket-based real-time tracking, improving delivery visibility and system responsiveness for end users.</span>
+                      <span>Owned Jenkins CI/CD pipelines across Linux staging and production environments, managed via Terminus.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="text-cyan-500 font-bold mt-0.5">▹</span>
-                      <span>Monitored production infrastructure using Huawei Cloud, Microsoft Clarity, and Sentry, proactively identifying bottlenecks and driving measurable performance improvements.</span>
+                      <span>Cut bug-resolution time by 40% using Huawei Cloud, Sentry and Microsoft Clarity monitoring.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="text-cyan-500 font-bold mt-0.5">▹</span>
-                      <span>Owned server-side development and troubleshooting, and managed Jenkins CI/CD pipelines to ensure smooth, low-downtime production releases across Linux staging environments.</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <span className="text-cyan-500 font-bold mt-0.5">▹</span>
-                      <span>Drove sprint planning and agile ceremonies using ClickUp, improving cross-functional delivery predictability for the team.</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <span className="text-cyan-500 font-bold mt-0.5">▹</span>
-                      <span>Mentored interns and junior engineers through structured technical training sessions, contributing to team skill growth and retention.</span>
+                      <span>Mentored 20-30 interns and junior engineers on Laravel backend development.</span>
                     </li>
                   </ul>
                   <div className="mt-4 inline-flex items-center gap-2 px-3 py-1 bg-yellow-500/10 border border-yellow-500/20 text-yellow-500 text-xs font-bold uppercase rounded shadow-inner">
-                    🏆 Awarded 'Star Performer Award' (Dec 2024)
+                    🏆 Star Performer Award (Dec 2024)
                   </div>
                 </div>
-              </div>
-            </motion.div>
-
-            <motion.div variants={item} className="relative pl-8">
-              <div className="absolute w-4 h-4 bg-[#151b23] border-2 border-cyan-400 rounded-full -left-[8.5px] top-6 shadow-[0_0_10px_rgba(34,211,238,0.3)]"></div>
-              <div className="bg-slate-900 border border-slate-800 hover:border-cyan-400/50 transition-colors p-6 rounded-xl shadow-[0_0_15px_rgba(6,182,212,0.05)] hover:shadow-[0_0_20px_rgba(6,182,212,0.15)]">
-                <h4 className="text-xl font-bold text-slate-200 hover:text-cyan-400 transition-colors">Trainee Software Engineer</h4>
-                <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 mt-2 mb-4">
-                  <span className="text-slate-300 font-medium text-sm">Parallax Technologies (Pvt) Ltd.</span>
-                  <span className="hidden sm:block text-slate-600">•</span>
-                  <span className="text-slate-400 text-sm">Aug 2023 - Aug 2024</span>
-                </div>
-                <p className="text-slate-400 text-sm md:text-base leading-relaxed">
-                  Transitioned into independent full-stack development, taking complete ownership of modular features using Laravel, Vue.js, and Node.js. Designed relational database schemas and integrated third-party APIs.
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div variants={item} className="relative pl-8">
-              <div className="absolute w-4 h-4 bg-[#151b23] border-2 border-slate-600 rounded-full -left-[8.5px] top-6"></div>
-              <div className="bg-slate-900 border border-slate-800 hover:border-slate-600/50 transition-colors p-6 rounded-xl shadow-lg">
-                <h4 className="text-xl font-bold text-slate-300">Software Engineering Intern</h4>
-                <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 mt-2 mb-4">
-                  <span className="text-slate-300 font-medium text-sm">Parallax Technologies (Pvt) Ltd.</span>
-                  <span className="hidden sm:block text-slate-600">•</span>
-                  <span className="text-slate-400 text-sm">Feb 2023 - Aug 2023</span>
-                </div>
-                <p className="text-slate-400 text-sm md:text-base leading-relaxed">
-                  Collaborated with senior engineers to build and maintain scalable web applications. Gained foundational hands-on experience in Laravel, Vue.js, MySQL, and agile workflows.
-                </p>
               </div>
             </motion.div>
           </div>

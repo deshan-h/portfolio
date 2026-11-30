@@ -60,7 +60,6 @@ export default function Hero() {
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#151c28] text-red-300 border border-red-500/30">Laravel</span>
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#151c28] text-emerald-300 border border-emerald-500/30">Vue.js</span>
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#151c28] text-cyan-300 border border-cyan-500/30">React.js</span>
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#151c28] text-purple-300 border border-purple-500/30">Next.js</span>
             </motion.div>
 
             <motion.div 
@@ -144,7 +143,7 @@ export default function Hero() {
               Core Stack & Recognition
             </div>
             <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-              Specializing in <span className="text-white font-semibold">Laravel, Vue.js, React.js, and Next.js</span>, backed by high-scale database and caching experience with <span className="text-white font-semibold">MySQL, Supabase, and Redis</span>. Recognized with the prestigious <span className="text-yellow-400 font-semibold">Star Performer Award</span> in 2024.
+              Specializing in <span className="text-white font-semibold">Laravel, Vue.js, and React</span>, backed by database and caching experience with <span className="text-white font-semibold">MySQL, Supabase, and Redis</span>. Recognized with the <span className="text-yellow-400 font-semibold">Star Performer Award</span> in 2024.
             </p>
           </div>
         </div>
@@ -158,7 +157,7 @@ export default function Hero() {
               Community & Knowledge Sharing
             </div>
             <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-              Committed to empowering the developer community through <span className="text-white font-semibold">@desh_digital_hub</span>, educating over <span className="text-pink-400 font-semibold">14,100+ followers on TikTok</span> and amassing <span className="text-red-400 font-semibold">340,000+ views on YouTube</span>.
+              Committed to empowering the developer community through <span className="text-white font-semibold">@desh_digital_hub</span>, educating over <span className="text-pink-400 font-semibold">14,100+ followers on TikTok</span> and amassing <span className="text-red-400 font-semibold">346,650+ views on YouTube</span>.
             </p>
           </div>
         </div>

@@ -30,7 +30,7 @@ export default function About() {
           My journey in software engineering is driven by a passion for <span className={highlight}>solving complex business challenges</span> through clean architecture and highly efficient code.
         </motion.p>
         <motion.p variants={item}>
-          Over the past <span className={highlight}>3+ years</span>, I have progressed from an intern to an <span className={highlight}>Associate Software Engineer</span> at Parallax Technologies. Currently, I operate as a <span className={highlight}>Freelance Full-Stack Software Engineer</span> at DESH Digital Hub, delivering scalable web products and enterprise solutions while actively seeking new full-time opportunities.
+          Over the past <span className={highlight}>3.5+ years</span>, I have progressed from an intern to an <span className={highlight}>Associate Software Engineer</span> at Parallax Technologies. Currently, I operate as a <span className={highlight}>Freelance Full-Stack Software Engineer</span> at DESH Digital Hub, delivering web applications and digital platforms while actively seeking new full-time opportunities.
         </motion.p>
       </div>
     </motion.div>

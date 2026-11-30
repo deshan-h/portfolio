@@ -63,7 +63,7 @@ export default function SocialImpact() {
             <div className="text-red-400 font-medium mb-6 z-10 text-sm">@desh_digital_hub</div>
             
             <h4 className="text-3xl md:text-4xl font-extrabold text-white mb-1 drop-shadow-md z-10 tabular-nums tracking-tight">
-              <AnimatedCounter to={340000} /><span className="text-red-500">+</span>
+              <AnimatedCounter to={346650} /><span className="text-red-500">+</span>
             </h4>
             <p className="text-slate-400 font-bold uppercase tracking-[0.2em] text-[11px] mb-6 z-10">Total Views</p>
             
