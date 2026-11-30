@@ -13,7 +13,7 @@ const projects = [
       { label: "Workers AI Integration", text: "Integrated Cloudflare Workers AI (Llama 3.1 8B, FLUX.1 Schnell) to generate multilingual marketing copy and images, cutting social post creation from ~1 hour to 2–3 minutes (~95% faster)." }
     ],
     tech: ["React 19", "Tailwind", "Supabase", "Cloudflare Workers", "Workers AI", "Cloudflare R2", "Vite PWA", "GitHub Actions"],
-    liveDemoUrl: "https://deshan-h.github.io/desh-digital-hub/",
+    liveDemoUrl: "https://desh.s.gy/desh-digital-hub",
     githubUrl: null,
     badge: "Featured PWA",
     colSpan: "lg:col-span-3"
