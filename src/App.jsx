@@ -13,7 +13,7 @@ import BackToTop from './components/BackToTop';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#111620] text-slate-200 font-sans selection:bg-purple-500/30 overflow-x-hidden">
+    <div className="min-h-screen bg-[#111620] text-slate-200 font-sans selection:bg-purple-500/30">
       <Navbar />
 
       <main className="pt-28 pb-24 px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 w-full space-y-32">
