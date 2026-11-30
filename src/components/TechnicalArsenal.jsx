@@ -121,7 +121,7 @@ const skillCategories = [
       { name: "Sentry", icon: SiSentry, color: "text-[#FF4081]" },
       { name: "Vercel", icon: SiVercel, color: "text-slate-100" },
       { name: "Figma", icon: SiFigma, color: "text-[#F24E1E]" },
-      { name: "ClickUp", icon: SiClickup, color: "text-[#7B68EE]" }
+      { name: "ClickUp (task management)", icon: SiClickup, color: "text-[#7B68EE]" }
     ],
     color: "text-cyan-400",
     bg: "bg-cyan-500/10",

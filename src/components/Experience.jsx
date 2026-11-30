@@ -78,7 +78,7 @@ export default function Experience() {
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="text-purple-400 font-bold mt-0.5">▹</span>
-                      <span>Delivered custom web systems, portfolio sites and web pages for B2B clients.</span>
+                      <span>Delivered custom web systems, portfolio sites and web pages for B2B clients, including a local retail shop.</span>
                     </li>
                   </ul>
                 </div>
@@ -102,15 +102,15 @@ export default function Experience() {
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="text-cyan-500 font-bold mt-0.5">▹</span>
-                      <span>Shipped real-time parcel tracking and automated rider dispatch for 2,000+ merchants and 20,000+ deliveries, cutting support queries by 40% (Laravel, Vue.js, WebSockets).</span>
+                      <span>Shipped real-time parcel tracking and automated rider dispatch for 2,000+ merchants and 20,000+ deliveries, cutting support queries by 40% and reducing database hits, using WebSockets with Laravel and Vue.js.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="text-cyan-500 font-bold mt-0.5">▹</span>
-                      <span>Owned Jenkins CI/CD pipelines across Linux staging and production environments, managed via Terminus.</span>
+                      <span>Reduced release downtime to near zero by owning Jenkins CI/CD pipelines across Linux staging and production environments, managed via Terminus.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="text-cyan-500 font-bold mt-0.5">▹</span>
-                      <span>Cut bug-resolution time by 40% using Huawei Cloud, Sentry and Microsoft Clarity monitoring.</span>
+                      <span>Cut bug-resolution time by 40% and fixed heavy, slow queries before they caused incidents, using Huawei Cloud, Sentry and Microsoft Clarity monitoring.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="text-cyan-500 font-bold mt-0.5">▹</span>
@@ -118,7 +118,7 @@ export default function Experience() {
                     </li>
                   </ul>
                   <div className="mt-4 inline-flex items-center gap-2 px-3 py-1 bg-yellow-500/10 border border-yellow-500/20 text-yellow-500 text-xs font-bold uppercase rounded shadow-inner">
-                    🏆 Star Performer Award (Dec 2024)
+                    🏆 Awarded Star Performer (Dec 2024) by the CEO and COO
                   </div>
                 </div>
               </div>

@@ -4,12 +4,12 @@ import { motion } from 'framer-motion';
 
 const projects = [
   {
-    title: "DESH Digital Hub",
+    title: "DESH Digital Hub – Retail ERP & Edge AI Platform",
     description: "Built and shipped DESH Digital Hub v2.6, a PWA for client acquisition, retail POS and billing, serving 100+ clients and ~250 invoices/month.",
     contributions: [
-      { label: "Offline POS & WhatsApp Delivery", text: "Offline-capable POS (~25 transactions/day) with PDF + thermal-receipt invoices and WhatsApp delivery; achieved sub-second edge response times at ~99.9% uptime." },
-      { label: "Client-Side Media Compression", text: "Achieved 70%+ smaller media uploads via client-side WebP compression to Cloudflare R2." },
-      { label: "Workers AI Integration", text: "Integrated Cloudflare Workers AI models (Llama 3.1 8B, FLUX.1 Schnell), cutting social post creation from ~1 hour to 2-3 minutes." }
+      { label: "Edge Storage & Compression", text: "Cut media upload size by 70%+ with a client-side WebP compression engine feeding Cloudflare R2 zero-egress storage." },
+      { label: "Offline POS & Real-Time Sync", text: "Built an offline-capable POS supporting sub-second barcode search, multi-tender payments and real-time sync, handling ~25 transactions/day, with a custom PDF and thermal-receipt invoice engine and WhatsApp delivery replacing handwritten bills." },
+      { label: "Workers AI Integration", text: "Integrated Cloudflare Workers AI (Llama 3.1 8B, FLUX.1 Schnell) to generate multilingual marketing copy and images, cutting social post creation from ~1 hour to 2–3 minutes (~95% faster)." }
     ],
     tech: ["React 19", "Tailwind", "Supabase", "Cloudflare Workers", "Workers AI", "Cloudflare R2", "Vite PWA", "GitHub Actions"],
     link: "https://deshan-h.github.io/desh-digital-hub/",
@@ -18,10 +18,10 @@ const projects = [
   },
   {
     title: "DESH EduHub – Educational Resource Platform",
-    description: "Educational web platform providing 1-click access to past papers and study materials for Sri Lankan students.",
+    description: "Ad-free educational web platform providing 1-click access to past papers and study materials for Sri Lankan students.",
     contributions: [
-      { label: "Automated PDF Pipeline", text: "Built a pipeline using pdf-lib that appends branded pages to PDFs and uploads directly to Cloudflare R2 object storage." },
-      { label: "Student Reach & Downloads", text: "Serving 5-6 new students and 10-20 paper downloads per day with fast cloud delivery." }
+      { label: "PWA & PDF Pipeline", text: "Built an ad-free past-paper platform serving 5–6 new students and 10–20 paper downloads per day as an installable PWA, using a pdf-lib pipeline that appends branded pages to PDFs and uploads them to R2." },
+      { label: "Cloud Delivery", text: "Delivered fast, seamless downloads and instant past paper previews powered by Supabase and Cloudflare R2." }
     ],
     tech: ["Supabase", "Cloudflare R2", "pdf-lib", "Vercel"],
     link: "https://desh.s.gy/edu-hub",
