@@ -88,9 +88,11 @@ export default function Projects() {
 
   const scroll = (direction) => {
     if (scrollContainerRef.current) {
-      const { scrollLeft, clientWidth } = scrollContainerRef.current;
-      const scrollAmount = direction === 'left' ? -clientWidth / 1.2 : clientWidth / 1.2;
-      scrollContainerRef.current.scrollTo({ left: scrollLeft + scrollAmount, behavior: 'smooth' });
+      const container = scrollContainerRef.current;
+      const firstCard = container.querySelector('.project-card');
+      const cardWidth = firstCard ? firstCard.getBoundingClientRect().width + 24 : container.clientWidth * 0.8;
+      const scrollAmount = direction === 'left' ? -cardWidth : cardWidth;
+      container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     }
   };
 
@@ -121,49 +123,49 @@ export default function Projects() {
       {/* Background glow for section */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-cyan-500/10 blur-[100px] -z-10 rounded-full pointer-events-none"></div>
 
-      <motion.div variants={item} className="flex items-center justify-between relative z-10">
-        <h2 className="text-3xl font-bold text-white">Project Highlights</h2>
+      {/* Header with Title and Nav Controls */}
+      <motion.div variants={item} className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 relative z-10">
+        <div>
+          <h2 className="text-3xl font-bold text-white">Project Highlights</h2>
+          <p className="text-slate-400 text-sm mt-1">Featured web platforms and production applications</p>
+        </div>
+
+        {/* Carousel Navigation Arrows */}
+        <div className="flex items-center gap-2 self-end sm:self-auto">
+          <button
+            onClick={() => scroll('left')}
+            className="w-10 h-10 bg-[#151b23] hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-400 rounded-full flex items-center justify-center border border-slate-700 hover:border-cyan-400/50 transition-all shadow-md active:scale-95"
+            aria-label="Scroll left"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            onClick={() => scroll('right')}
+            className="w-10 h-10 bg-[#151b23] hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-400 rounded-full flex items-center justify-center border border-slate-700 hover:border-cyan-400/50 transition-all shadow-md active:scale-95"
+            aria-label="Scroll right"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        </div>
       </motion.div>
 
-      <div className="relative z-10 w-full group/slider">
-        {/* Left Arrow */}
-        <button
-          onClick={() => scroll('left')}
-          className="flex absolute left-1 md:left-0 top-1/2 -translate-y-1/2 md:-translate-x-4 lg:-translate-x-6 w-10 h-10 md:w-12 md:h-12 bg-[#151b23]/80 md:bg-[#151b23] hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-400 rounded-full items-center justify-center shadow-[0_0_15px_rgba(0,0,0,0.5)] backdrop-blur z-20 transition-all border border-slate-700 hover:border-cyan-400/50"
-          aria-label="Scroll left"
-        >
-          <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
-        </button>
-
-        {/* Right Arrow */}
-        <button
-          onClick={() => scroll('right')}
-          className="flex absolute right-1 md:right-0 top-1/2 -translate-y-1/2 md:translate-x-4 lg:translate-x-6 w-10 h-10 md:w-12 md:h-12 bg-[#151b23]/80 md:bg-[#151b23] hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-400 rounded-full items-center justify-center shadow-[0_0_15px_rgba(0,0,0,0.5)] backdrop-blur z-20 transition-all border border-slate-700 hover:border-cyan-400/50"
-          aria-label="Scroll right"
-        >
-          <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
-        </button>
-
-        {/* Edge Shade Gradient Overlays */}
-        <div className="pointer-events-none absolute -right-1 sm:right-0 top-0 bottom-6 w-20 sm:w-32 md:w-48 bg-gradient-to-l from-[#111620] via-[#111620]/90 to-transparent z-10" />
-        <div className="pointer-events-none absolute -left-1 sm:left-0 top-0 bottom-6 w-12 sm:w-20 md:w-28 bg-gradient-to-r from-[#111620] via-[#111620]/80 to-transparent z-10" />
-
+      <div className="relative z-10 w-full">
         <div
           ref={scrollContainerRef}
-          className="flex overflow-x-auto gap-6 pb-12 pt-4 px-2 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+          className="flex overflow-x-auto gap-6 pb-12 pt-4 -mx-4 sm:-mx-8 lg:-mx-12 xl:-mx-16 2xl:-mx-20 px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 scroll-pl-4 sm:scroll-pl-8 lg:scroll-pl-12 xl:scroll-pl-16 2xl:scroll-pl-20 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
         >
           {projects.map((project, index) => {
-            // Determine exact width so content doesn't stretch the card
-            let widthClass = "w-[85vw] md:w-[45vw] lg:w-[32vw]";
+            // Sizing cards with consistent widths so they look balanced and don't get sliced
+            let widthClass = "w-[85vw] sm:w-[460px] lg:w-[520px]";
             if (project.colSpan.includes("lg:col-span-2") || project.colSpan.includes("lg:col-span-3")) {
-              widthClass = "w-[85vw] md:w-[50vw] lg:w-[45vw]";
+              widthClass = "w-[85vw] sm:w-[520px] lg:w-[600px]";
             }
 
             return (
               <motion.div
                 variants={item}
                 key={index}
-                className={`snap-center shrink-0 ${widthClass} bg-gradient-to-br from-[#151b23] to-[#111620] border border-slate-800 p-6 md:p-8 rounded-2xl flex flex-col group hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300 shadow-lg hover:shadow-[0_0_30px_rgba(34,211,238,0.15)] relative overflow-hidden`}
+                className={`project-card snap-start shrink-0 ${widthClass} bg-gradient-to-br from-[#151b23] to-[#111620] border border-slate-800 p-6 md:p-8 rounded-2xl flex flex-col group hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300 shadow-lg hover:shadow-[0_0_30px_rgba(34,211,238,0.15)] relative overflow-hidden`}
               >
                 {/* Subtle inner highlight on top edge */}
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
