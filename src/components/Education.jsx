@@ -56,22 +56,22 @@ export default function Education() {
                 <div className="pt-4 space-y-4">
                   <div className="text-slate-300 leading-relaxed border-l-2 border-cyan-500/50 pl-4 group-hover:border-cyan-400 transition-colors">
                     <span className="font-bold text-white block mb-1">Degree Classification:</span>
-                    <span className="text-slate-400 text-sm md:text-base">Successfully completed the 3-year degree program with a Second Class (Lower Division) and a solid CGPA of 3.13.</span>
+                    <span className="text-slate-300 text-sm md:text-base">Successfully completed the 3-year degree program with a Second Class (Lower Division) and a solid CGPA of 3.13.</span>
                   </div>
                   
                   <div className="text-slate-300 leading-relaxed border-l-2 border-blue-500/50 pl-4 group-hover:border-blue-400 transition-colors">
                     <span className="font-bold text-white block mb-1">Academic Excellence:</span>
-                    <span className="text-slate-400 text-sm md:text-base">Achieved 'A' grades in critical technical modules, including Advanced Database Systems, Web Development, and Project Work.</span>
+                    <span className="text-slate-300 text-sm md:text-base">Achieved 'A' grades in critical technical modules, including Advanced Database Systems, Web Development, and Project Work.</span>
                   </div>
 
                   <div className="text-slate-300 leading-relaxed border-l-2 border-purple-500/50 pl-4 group-hover:border-purple-400 transition-colors">
                     <span className="font-bold text-white block mb-1">Key Coursework:</span>
-                    <span className="text-slate-400 text-sm md:text-base">Software Engineering, Data Structures and Algorithms, Object-Oriented Programming (OOP), and Linux System Administration.</span>
+                    <span className="text-slate-300 text-sm md:text-base">Software Engineering, Data Structures and Algorithms, Object-Oriented Programming (OOP), and Linux System Administration.</span>
                   </div>
 
                   <div className="text-slate-300 leading-relaxed border-l-2 border-emerald-500/50 pl-4 group-hover:border-emerald-400 transition-colors">
                     <span className="font-bold text-white block mb-1">Secondary Education:</span>
-                    <span className="text-slate-400 text-sm md:text-base">G.C.E. Advanced Level (Technology Stream) — St. Anne's College, Kurunegala</span>
+                    <span className="text-slate-300 text-sm md:text-base">G.C.E. Advanced Level (Technology Stream) — St. Anne's College, Kurunegala</span>
                   </div>
                 </div>
 
@@ -88,7 +88,7 @@ export default function Education() {
                         <h5 className="font-bold text-white text-base">Full-Stack Product Engineering Bootcamp</h5>
                         <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/40">Ongoing</span>
                       </div>
-                      <p className="text-sm text-slate-400">STEMLink • Full-Stack Product Engineering (React and Node.js)</p>
+                      <p className="text-sm text-slate-300">STEMLink • Full-Stack Product Engineering (React and Node.js)</p>
                     </div>
                   </div>
                 </div>
@@ -103,6 +103,9 @@ export default function Education() {
                  <img 
                    src={`${import.meta.env.BASE_URL}grad.jpg`}
                    alt="Graduation from SIBA Campus" 
+                   loading="lazy"
+                   width="600"
+                   height="800"
                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                  />
                  {/* Fallback overlay text in case image is missing */}

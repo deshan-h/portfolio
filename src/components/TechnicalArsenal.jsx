@@ -157,7 +157,7 @@ export default function TechnicalArsenal() {
         <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
           Skills
         </h2>
-        <p className="text-slate-400 text-sm md:text-base max-w-2xl mx-auto sm:mx-0">
+        <p className="text-slate-300 text-sm md:text-base max-w-2xl mx-auto sm:mx-0">
           Technologies I use to build web platforms and systems.
         </p>
       </div>

@@ -44,7 +44,7 @@ export default function Achievements() {
               <span className="text-yellow-500/80">December 2024</span>
             </div>
             
-            <p className="text-slate-400 leading-relaxed text-base md:text-lg border-l-2 border-yellow-500/30 pl-4 text-left mt-2 group-hover:border-yellow-400 transition-colors">
+            <p className="text-slate-300 leading-relaxed text-base md:text-lg border-l-2 border-yellow-500/30 pl-4 text-left mt-2 group-hover:border-yellow-400 transition-colors">
               Officially recognized by the CEO and COO for exceptional dedication, responsibility, and outstanding contributions to team and project success.
             </p>
           </div>
@@ -56,6 +56,9 @@ export default function Achievements() {
                <img 
                  src={`${import.meta.env.BASE_URL}award.jpg`}
                  alt="Star Performer Award" 
+                 loading="lazy"
+                 width="800"
+                 height="600"
                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                />
                {/* Fallback overlay text in case image is missing */}

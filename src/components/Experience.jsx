@@ -62,11 +62,11 @@ export default function Experience() {
               <div className="bg-slate-900 border border-slate-800 hover:border-purple-500/50 transition-colors p-6 rounded-xl shadow-[0_0_15px_rgba(168,85,247,0.15)] hover:shadow-[0_0_25px_rgba(168,85,247,0.25)]">
                 <h4 className="text-xl font-bold bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">Freelance Full-Stack Engineer</h4>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 mt-2 mb-4">
-                  <span className="text-slate-300 font-medium text-sm">DESH Digital Hub</span>
-                  <span className="hidden sm:block text-slate-600">•</span>
-                  <span className="text-slate-400 text-sm">Mar 2025 - Present (part-time until Aug 2026)</span>
+                  <span className="text-slate-200 font-medium text-sm">DESH Digital Hub</span>
+                  <span className="hidden sm:block text-slate-500">•</span>
+                  <span className="text-slate-300 text-sm">Mar 2025 - Present (part-time until Aug 2026)</span>
                 </div>
-                <div className="text-slate-400 text-sm md:text-base leading-relaxed space-y-3 mt-4">
+                <div className="text-slate-300 text-sm md:text-base leading-relaxed space-y-3 mt-4">
                   <ul className="space-y-2.5">
                     <li className="flex items-start gap-2.5">
                       <span className="text-purple-400 font-bold mt-0.5">▹</span>
@@ -90,11 +90,11 @@ export default function Experience() {
               <div className="bg-slate-900 border border-slate-800 hover:border-cyan-500/50 transition-colors p-6 rounded-xl shadow-[0_0_15px_rgba(6,182,212,0.15)] hover:shadow-[0_0_25px_rgba(6,182,212,0.25)]">
                 <h4 className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Associate Software Engineer</h4>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 mt-2 mb-4">
-                  <span className="text-slate-300 font-medium text-sm">Parallax Technologies (Curfox platform, ~10 engineers)</span>
-                  <span className="hidden sm:block text-slate-600">•</span>
-                  <span className="text-slate-400 text-sm">Feb 2023 - Aug 2026</span>
+                  <span className="text-slate-200 font-medium text-sm">Parallax Technologies (Curfox platform, ~10 engineers)</span>
+                  <span className="hidden sm:block text-slate-500">•</span>
+                  <span className="text-slate-300 text-sm">Feb 2023 - Aug 2026</span>
                 </div>
-                <div className="text-slate-400 text-sm md:text-base leading-relaxed space-y-3 mt-4">
+                <div className="text-slate-300 text-sm md:text-base leading-relaxed space-y-3 mt-4">
                   <ul className="space-y-2.5">
                     <li className="flex items-start gap-2.5">
                       <span className="text-cyan-500 font-bold mt-0.5">▹</span>
@@ -135,12 +135,12 @@ export default function Experience() {
               <div className="absolute w-3 h-3 bg-[#151b23] border-2 border-slate-700 rounded-full -left-[6px] top-4"></div>
               <div className="bg-slate-900/50 border border-slate-800/50 p-4 rounded-lg">
                 <h4 className="text-base font-semibold text-slate-300">Associate Image Processor</h4>
-                <div className="flex flex-wrap items-center gap-2 mt-1 mb-2 text-xs text-slate-500">
+                <div className="flex flex-wrap items-center gap-2 mt-1 mb-2 text-xs text-slate-400">
                   <span>Orel IT (Pvt) Ltd.</span>
                   <span>•</span>
                   <span>Jan 2019 - Aug 2019</span>
                 </div>
-                <p className="text-slate-400 text-sm leading-relaxed">
+                <p className="text-slate-300 text-sm leading-relaxed">
                   Developed foundational professional skills, maintaining high accuracy standards and working effectively within a structured team environment to meet production targets.
                 </p>
               </div>
@@ -150,12 +150,12 @@ export default function Experience() {
               <div className="absolute w-3 h-3 bg-[#151b23] border-2 border-slate-700 rounded-full -left-[6px] top-4"></div>
               <div className="bg-slate-900/50 border border-slate-800/50 p-4 rounded-lg">
                 <h4 className="text-base font-semibold text-slate-300">Recovery Coordinator</h4>
-                <div className="flex flex-wrap items-center gap-2 mt-1 mb-2 text-xs text-slate-500">
+                <div className="flex flex-wrap items-center gap-2 mt-1 mb-2 text-xs text-slate-400">
                   <span>Sensus BPO Services (Pte) Ltd.</span>
                   <span>•</span>
                   <span>Feb 2017 - Aug 2018</span>
                 </div>
-                <p className="text-slate-400 text-sm leading-relaxed">
+                <p className="text-slate-300 text-sm leading-relaxed">
                   Gained experience in professional communication, debt negotiation, and time management while handling customer follow-ups and resolving payment disputes under pressure.
                 </p>
               </div>
@@ -174,6 +174,9 @@ export default function Experience() {
               <img 
                 src={src} 
                 alt={`Experience highlight ${index + 1}`} 
+                loading="lazy"
+                width="800"
+                height="500"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 flex items-center justify-center -z-10 bg-[#151b23] text-slate-500 text-sm">
