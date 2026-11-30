@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { ChevronRight, ChevronLeft, ExternalLink, Code2 } from 'lucide-react';
+import { FaGithub } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
 const projects = [
@@ -12,7 +13,8 @@ const projects = [
       { label: "Workers AI Integration", text: "Integrated Cloudflare Workers AI (Llama 3.1 8B, FLUX.1 Schnell) to generate multilingual marketing copy and images, cutting social post creation from ~1 hour to 2–3 minutes (~95% faster)." }
     ],
     tech: ["React 19", "Tailwind", "Supabase", "Cloudflare Workers", "Workers AI", "Cloudflare R2", "Vite PWA", "GitHub Actions"],
-    link: "https://deshan-h.github.io/desh-digital-hub/",
+    liveDemoUrl: "https://deshan-h.github.io/desh-digital-hub/",
+    githubUrl: null,
     badge: "Featured PWA",
     colSpan: "lg:col-span-3"
   },
@@ -24,7 +26,8 @@ const projects = [
       { label: "Cloud Delivery", text: "Delivered fast, reliable downloads and instant past paper previews powered by Supabase and Cloudflare R2." }
     ],
     tech: ["Supabase", "Cloudflare R2", "pdf-lib", "Vercel"],
-    link: "https://desh.s.gy/edu-hub",
+    liveDemoUrl: "https://desh.s.gy/edu-hub",
+    githubUrl: null,
     badge: "Featured Platform",
     colSpan: "lg:col-span-2"
   },
@@ -37,7 +40,8 @@ const projects = [
       { label: "CI/CD & Monitoring", text: "Owned Jenkins CI/CD pipelines across Linux staging and production environments, cutting bug-resolution time by 40% using Huawei Cloud, Sentry, and Microsoft Clarity." }
     ],
     tech: ["Laravel", "Vue.js", "MySQL", "Redis", "Jenkins", "WebSockets"],
-    link: "https://demo.office.curfox.com/",
+    liveDemoUrl: "https://demo.office.curfox.com/",
+    githubUrl: null,
     badge: "Logistics Platform",
     colSpan: "lg:col-span-2"
   },
@@ -48,7 +52,8 @@ const projects = [
       { label: "Architecture", text: "Designed full modules for student enrollment, course scheduling architecture, and real-time attendance logging." }
     ],
     tech: ["Laravel", "Vue.js", "MySQL"],
-    link: "#",
+    liveDemoUrl: null,
+    githubUrl: null,
     badge: "Self-Learning Project",
     colSpan: "lg:col-span-1"
   },
@@ -59,7 +64,8 @@ const projects = [
       { label: "Full-Stack Dev", text: "Handled entire end-to-end full-stack development, database relational schema design, and user interface UI styling." }
     ],
     tech: ["Native PHP", "MySQL", "Bootstrap"],
-    link: "#",
+    liveDemoUrl: null,
+    githubUrl: null,
     badge: "Undergraduate Project",
     colSpan: "lg:col-span-1"
   },
@@ -70,7 +76,8 @@ const projects = [
       { label: "Architecture & Workflows", text: "Architected backend logic, designed relational database schemas, and implemented core inventory tracking workflows." }
     ],
     tech: ["Native PHP", "MySQL", "HTML/CSS", "JavaScript"],
-    link: "#",
+    liveDemoUrl: null,
+    githubUrl: null,
     badge: "Undergraduate Group Project",
     colSpan: "lg:col-span-2"
   }
@@ -123,6 +130,7 @@ export default function Projects() {
         <button
           onClick={() => scroll('left')}
           className="flex absolute left-1 md:left-0 top-1/2 -translate-y-1/2 md:-translate-x-4 lg:-translate-x-6 w-10 h-10 md:w-12 md:h-12 bg-[#151b23]/80 md:bg-[#151b23] hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-400 rounded-full items-center justify-center shadow-[0_0_15px_rgba(0,0,0,0.5)] backdrop-blur z-20 transition-all border border-slate-700 hover:border-cyan-400/50"
+          aria-label="Scroll left"
         >
           <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
         </button>
@@ -131,6 +139,7 @@ export default function Projects() {
         <button
           onClick={() => scroll('right')}
           className="flex absolute right-1 md:right-0 top-1/2 -translate-y-1/2 md:translate-x-4 lg:translate-x-6 w-10 h-10 md:w-12 md:h-12 bg-[#151b23]/80 md:bg-[#151b23] hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-400 rounded-full items-center justify-center shadow-[0_0_15px_rgba(0,0,0,0.5)] backdrop-blur z-20 transition-all border border-slate-700 hover:border-cyan-400/50"
+          aria-label="Scroll right"
         >
           <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
         </button>
@@ -155,35 +164,58 @@ export default function Projects() {
                 {/* Subtle inner highlight on top edge */}
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-                <div className="flex justify-between items-start mb-6">
-                  <div>
+                <div className="flex flex-col sm:flex-row justify-between items-start gap-3 mb-6">
+                  <div className="flex-1">
                     {project.badge && (
-                      <span className={`inline-block px-3 py-1 mb-4 text-xs font-medium rounded-full border transition-colors ${project.badge.includes('Featured') ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30' : 'bg-[#111620] text-slate-400 border-slate-800 group-hover:border-slate-600'}`}>
+                      <span className={`inline-block px-3 py-1 mb-3 text-xs font-medium rounded-full border transition-colors ${project.badge.includes('Featured') ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30' : 'bg-[#111620] text-slate-300 border-slate-800 group-hover:border-slate-600'}`}>
                         {project.badge}
                       </span>
                     )}
-                    <h3 className="text-2xl font-bold bg-gradient-to-r from-white to-slate-400 group-hover:from-cyan-400 group-hover:to-blue-500 bg-clip-text text-transparent transition-all duration-300 whitespace-normal">
+                    <h3 className="text-xl md:text-2xl font-bold bg-gradient-to-r from-white to-slate-300 group-hover:from-cyan-400 group-hover:to-blue-500 bg-clip-text text-transparent transition-all duration-300 whitespace-normal">
                       {project.title}
                     </h3>
                   </div>
-                  <a href={project.link} target="_blank" rel="noreferrer" className="text-slate-500 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors p-2.5 rounded-full shrink-0 group/link">
-                    <ExternalLink className="w-5 h-5 group-hover/link:scale-110 transition-transform" />
-                  </a>
+
+                  {/* Action Buttons: Live Demo and GitHub */}
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    {project.liveDemoUrl && (
+                      <a 
+                        href={project.liveDemoUrl} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 hover:border-cyan-400 transition-all hover:scale-105 shadow-sm"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5 text-cyan-400" />
+                        <span>Live demo</span>
+                      </a>
+                    )}
+                    {project.githubUrl && (
+                      <a 
+                        href={project.githubUrl} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-slate-500 transition-all hover:scale-105 shadow-sm"
+                      >
+                        <FaGithub className="w-3.5 h-3.5 text-slate-300" />
+                        <span>GitHub</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
 
-                <p className="text-slate-400 text-base leading-relaxed mb-6 whitespace-normal">
+                <p className="text-slate-300 text-sm md:text-base leading-relaxed mb-6 whitespace-normal">
                   {project.description}
                 </p>
 
                 <div className="mb-8 flex-1">
-                  <h4 className="text-sm font-semibold text-slate-300 mb-4 uppercase tracking-wider flex items-center gap-2">
-                    <Code2 className="w-4 h-4 text-cyan-500 opacity-80" /> Key Contributions
+                  <h4 className="text-xs font-semibold text-slate-300 mb-4 uppercase tracking-wider flex items-center gap-2">
+                    <Code2 className="w-4 h-4 text-cyan-400" /> Key Contributions
                   </h4>
                   <ul className="space-y-4">
                     {project.contributions.map((contrib, cIdx) => (
                       <li key={cIdx} className="text-sm leading-relaxed border-l-2 border-slate-700 group-hover:border-cyan-500/50 transition-colors pl-4 whitespace-normal">
                         <span className="font-semibold text-cyan-300 block mb-1">{contrib.label}</span>
-                        <span className="text-slate-400">{contrib.text}</span>
+                        <span className="text-slate-300">{contrib.text}</span>
                       </li>
                     ))}
                   </ul>
