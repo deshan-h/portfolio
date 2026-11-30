@@ -52,19 +52,32 @@ export default function Experience() {
         {/* Left Side: Timeline */}
         <div className="flex-1 w-full order-2 lg:order-1">
           {/* Section 1: Software Engineering Experience */}
-          <motion.h3 variants={item} className="text-xl font-bold text-cyan-400 flex items-center gap-2 mb-8">
+          <motion.h3 variants={item} className="text-xl font-bold text-cyan-400 flex items-center gap-2 mb-8 sm:pl-40 md:pl-44">
             <Briefcase className="w-5 h-5" /> Software Engineering Experience
           </motion.h3>
           
-          <div className="relative border-l border-slate-800 ml-3 space-y-10 pb-12">
-            <motion.div variants={item} className="relative pl-8">
+          <div className="relative border-l border-slate-800 ml-3 sm:ml-40 md:ml-44 space-y-10 pb-12">
+            <motion.div variants={item} className="relative pl-6 sm:pl-8">
+              {/* Left-side Date for Timeline (Desktop & Tablet) */}
+              <div className="hidden sm:flex flex-col items-end absolute right-full pr-6 top-5 w-36 md:w-40 text-right shrink-0">
+                <span className="text-xs md:text-sm font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 font-mono tracking-tight">
+                  Mar 2025 – Present
+                </span>
+                <span className="text-[11px] text-slate-400 mt-0.5 leading-tight">
+                  part-time until Aug 2026
+                </span>
+              </div>
+
+              {/* Timeline Dot */}
               <div className="absolute w-4 h-4 bg-purple-400 rounded-full -left-[8.5px] top-6 shadow-[0_0_10px_rgba(168,85,247,0.8)]"></div>
+
+              {/* Card */}
               <div className="bg-slate-900 border border-slate-800 hover:border-purple-500/50 transition-colors p-6 rounded-xl shadow-[0_0_15px_rgba(168,85,247,0.15)] hover:shadow-[0_0_25px_rgba(168,85,247,0.25)]">
                 <h4 className="text-xl font-bold bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">Freelance Full-Stack Engineer</h4>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 mt-2 mb-4">
                   <span className="text-slate-200 font-medium text-sm">DESH Digital Hub</span>
-                  <span className="hidden sm:block text-slate-500">•</span>
-                  <span className="text-slate-300 text-sm">Mar 2025 - Present (part-time until Aug 2026)</span>
+                  {/* Mobile-only Date */}
+                  <span className="sm:hidden text-xs text-purple-300 font-mono mt-0.5">Mar 2025 – Present (part-time until Aug 2026)</span>
                 </div>
                 <div className="text-slate-300 text-sm md:text-base leading-relaxed space-y-3 mt-4">
                   <ul className="space-y-2.5">
@@ -85,14 +98,27 @@ export default function Experience() {
               </div>
             </motion.div>
 
-            <motion.div variants={item} className="relative pl-8">
+            <motion.div variants={item} className="relative pl-6 sm:pl-8">
+              {/* Left-side Date for Timeline (Desktop & Tablet) */}
+              <div className="hidden sm:flex flex-col items-end absolute right-full pr-6 top-5 w-36 md:w-40 text-right shrink-0">
+                <span className="text-xs md:text-sm font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 font-mono tracking-tight">
+                  Feb 2023 – Aug 2026
+                </span>
+                <span className="text-[11px] text-slate-400 mt-0.5 leading-tight">
+                  3.5+ years
+                </span>
+              </div>
+
+              {/* Timeline Dot */}
               <div className="absolute w-4 h-4 bg-cyan-400 rounded-full -left-[8.5px] top-6 shadow-[0_0_10px_rgba(34,211,238,0.8)]"></div>
+
+              {/* Card */}
               <div className="bg-slate-900 border border-slate-800 hover:border-cyan-500/50 transition-colors p-6 rounded-xl shadow-[0_0_15px_rgba(6,182,212,0.15)] hover:shadow-[0_0_25px_rgba(6,182,212,0.25)]">
                 <h4 className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Associate Software Engineer</h4>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 mt-2 mb-4">
                   <span className="text-slate-200 font-medium text-sm">Parallax Technologies (Curfox platform, ~10 engineers)</span>
-                  <span className="hidden sm:block text-slate-500">•</span>
-                  <span className="text-slate-300 text-sm">Feb 2023 - Aug 2026</span>
+                  {/* Mobile-only Date */}
+                  <span className="sm:hidden text-xs text-cyan-300 font-mono mt-0.5">Feb 2023 – Aug 2026</span>
                 </div>
                 <div className="text-slate-300 text-sm md:text-base leading-relaxed space-y-3 mt-4">
                   <ul className="space-y-2.5">
@@ -126,19 +152,26 @@ export default function Experience() {
           </div>
 
           {/* Section 2: Early Career & Foundation */}
-          <motion.h3 variants={item} className="text-xl font-bold text-slate-300 flex items-center gap-2 mt-4 mb-8">
+          <motion.h3 variants={item} className="text-xl font-bold text-slate-300 flex items-center gap-2 mt-4 mb-8 sm:pl-40 md:pl-44">
             <History className="w-5 h-5 text-slate-400" /> Early Career & Foundation
           </motion.h3>
 
-          <div className="relative border-l border-slate-800 ml-3 space-y-6 pb-12">
-            <motion.div variants={item} className="relative pl-8">
+          <div className="relative border-l border-slate-800 ml-3 sm:ml-40 md:ml-44 space-y-6 pb-12">
+            <motion.div variants={item} className="relative pl-6 sm:pl-8">
+              {/* Left-side Date */}
+              <div className="hidden sm:flex flex-col items-end absolute right-full pr-6 top-4 w-36 md:w-40 text-right shrink-0">
+                <span className="text-xs font-semibold text-slate-300 font-mono">
+                  Jan 2019 – Aug 2019
+                </span>
+              </div>
+
               <div className="absolute w-3 h-3 bg-[#151b23] border-2 border-slate-700 rounded-full -left-[6px] top-4"></div>
               <div className="bg-slate-900/50 border border-slate-800/50 p-4 rounded-lg">
                 <h4 className="text-base font-semibold text-slate-300">Associate Image Processor</h4>
                 <div className="flex flex-wrap items-center gap-2 mt-1 mb-2 text-xs text-slate-400">
                   <span>Orel IT (Pvt) Ltd.</span>
-                  <span>•</span>
-                  <span>Jan 2019 - Aug 2019</span>
+                  {/* Mobile-only Date */}
+                  <span className="sm:hidden text-slate-400">• Jan 2019 – Aug 2019</span>
                 </div>
                 <p className="text-slate-300 text-sm leading-relaxed">
                   Developed foundational professional skills, maintaining high accuracy standards and working effectively within a structured team environment to meet production targets.
@@ -146,14 +179,21 @@ export default function Experience() {
               </div>
             </motion.div>
 
-            <motion.div variants={item} className="relative pl-8">
+            <motion.div variants={item} className="relative pl-6 sm:pl-8">
+              {/* Left-side Date */}
+              <div className="hidden sm:flex flex-col items-end absolute right-full pr-6 top-4 w-36 md:w-40 text-right shrink-0">
+                <span className="text-xs font-semibold text-slate-300 font-mono">
+                  Feb 2017 – Aug 2018
+                </span>
+              </div>
+
               <div className="absolute w-3 h-3 bg-[#151b23] border-2 border-slate-700 rounded-full -left-[6px] top-4"></div>
               <div className="bg-slate-900/50 border border-slate-800/50 p-4 rounded-lg">
                 <h4 className="text-base font-semibold text-slate-300">Recovery Coordinator</h4>
                 <div className="flex flex-wrap items-center gap-2 mt-1 mb-2 text-xs text-slate-400">
                   <span>Sensus BPO Services (Pte) Ltd.</span>
-                  <span>•</span>
-                  <span>Feb 2017 - Aug 2018</span>
+                  {/* Mobile-only Date */}
+                  <span className="sm:hidden text-slate-400">• Feb 2017 – Aug 2018</span>
                 </div>
                 <p className="text-slate-300 text-sm leading-relaxed">
                   Gained experience in professional communication, debt negotiation, and time management while handling customer follow-ups and resolving payment disputes under pressure.
