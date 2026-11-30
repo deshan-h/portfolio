@@ -173,7 +173,7 @@ export default function TechnicalArsenal() {
           <motion.div 
             key={idx} 
             variants={tile}
-            className={`break-inside-avoid mb-6 relative rounded-2xl bg-gradient-to-b from-[#151c28]/90 to-[#0e131d]/95 backdrop-blur-md border border-slate-800/80 p-5 sm:p-6 group transition-all duration-300 hover:border-slate-700/80 ${category.glow}`}
+            className={`break-inside-avoid mb-6 relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#151c28]/90 to-[#0e131d]/95 backdrop-blur-md border border-slate-800/80 p-5 sm:p-6 group transition-all duration-300 hover:border-slate-700/80 ${category.glow}`}
           >
             {/* Top subtle gradient accent line */}
             <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${category.topGradient} opacity-30 group-hover:opacity-100 transition-opacity duration-500`} />
