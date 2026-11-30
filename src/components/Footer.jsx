@@ -18,7 +18,7 @@ export default function Footer() {
       viewport={{ once: true }}
       className="border-t border-slate-800/50 bg-[#0d1117] py-8"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="text-center md:text-left">
           <div className="flex items-center justify-center md:justify-start gap-3">
             <span className="text-slate-400 font-medium text-sm md:text-base">Developed By</span>

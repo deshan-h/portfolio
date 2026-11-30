@@ -18,7 +18,7 @@ export default function Contact() {
       viewport={{ once: true, amount: 0.1 }}
       className="py-20 border-t border-slate-800/50 bg-[#111620]"
     >
-      <div className="max-w-4xl mx-auto px-6 lg:px-8">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Let's Work Together</h2>
           <p className="text-slate-300 max-w-xl mx-auto text-base md:text-lg">
