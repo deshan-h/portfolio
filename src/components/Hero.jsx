@@ -59,7 +59,7 @@ export default function Hero() {
             <motion.div variants={item} className="flex flex-wrap items-center gap-2 pt-1 pb-4">
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#151c28] text-red-300 border border-red-500/30">Laravel</span>
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#151c28] text-emerald-300 border border-emerald-500/30">Vue.js</span>
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#151c28] text-cyan-300 border border-cyan-500/30">React.js</span>
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#151c28] text-cyan-300 border border-cyan-500/30">React</span>
             </motion.div>
 
             <motion.div 
@@ -69,7 +69,7 @@ export default function Hero() {
               <a href="#contact" className="px-8 py-3.5 bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white font-medium transition-all shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:-translate-y-1">
                 Contact Me
               </a>
-              <a href="https://drive.google.com/file/d/1ibvqfeKr-2Gcz5oOt6zo9KUMsmOnctPU/view?usp=sharing" target="_blank" rel="noreferrer" className="px-8 py-3.5 border border-cyan-400 text-white font-medium hover:bg-cyan-400/10 transition-all hover:-translate-y-1">
+              <a href="https://drive.google.com/file/d/1kCNmibxYn9Lmw89ItotKTWSguuO_hqVA/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="px-8 py-3.5 border border-cyan-400 text-white font-medium hover:bg-cyan-400/10 transition-all hover:-translate-y-1">
                 View Resume
               </a>
             </motion.div>
@@ -157,7 +157,7 @@ export default function Hero() {
               Community & Knowledge Sharing
             </div>
             <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-              Committed to empowering the developer community through <span className="text-white font-semibold">@desh_digital_hub</span>, educating over <span className="text-pink-400 font-semibold">14,100+ followers on TikTok</span> and amassing <span className="text-red-400 font-semibold">346,650+ views on YouTube</span>.
+              Committed to empowering the developer community through <span className="text-white font-semibold">@desh_digital_hub</span>, educating over <span className="text-pink-400 font-semibold">14,100+ followers on TikTok</span> and amassing <span className="text-red-400 font-semibold">346,650 views on YouTube</span>.
             </p>
           </div>
         </div>

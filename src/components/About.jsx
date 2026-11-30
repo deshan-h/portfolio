@@ -27,7 +27,7 @@ export default function About() {
     >
       <div className="flex flex-col gap-3.5">
         <motion.p variants={item}>
-          My journey in software engineering is driven by a passion for <span className={highlight}>solving complex business challenges</span> through clean architecture and highly efficient code.
+          I build <span className={highlight}>Laravel/Vue and React platforms</span>, from database to deployment. Most recently I cut order load time by 73% on a 50M+ row multi-tenant database at Parallax Technologies.
         </motion.p>
         <motion.p variants={item}>
           Over the past <span className={highlight}>3.5+ years</span>, I have progressed from an intern to an <span className={highlight}>Associate Software Engineer</span> at Parallax Technologies. Currently, I operate as a <span className={highlight}>Freelance Full-Stack Software Engineer</span> at DESH Digital Hub, delivering web applications and digital platforms while actively seeking new full-time opportunities.

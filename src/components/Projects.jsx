@@ -21,7 +21,7 @@ const projects = [
     description: "Ad-free educational web platform providing 1-click access to past papers and study materials for Sri Lankan students.",
     contributions: [
       { label: "PWA & PDF Pipeline", text: "Built an ad-free past-paper platform serving 5–6 new students and 10–20 paper downloads per day as an installable PWA, using a pdf-lib pipeline that appends branded pages to PDFs and uploads them to R2." },
-      { label: "Cloud Delivery", text: "Delivered fast, seamless downloads and instant past paper previews powered by Supabase and Cloudflare R2." }
+      { label: "Cloud Delivery", text: "Delivered fast, reliable downloads and instant past paper previews powered by Supabase and Cloudflare R2." }
     ],
     tech: ["Supabase", "Cloudflare R2", "pdf-lib", "Vercel"],
     link: "https://desh.s.gy/edu-hub",
