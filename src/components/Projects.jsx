@@ -1,7 +1,8 @@
-import React, { useRef } from 'react';
-import { ChevronRight, ChevronLeft, ExternalLink, Code2 } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { ChevronRight, ChevronLeft, ExternalLink, Code2, Eye } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { motion } from 'framer-motion';
+import ProjectPreviewModal from './ProjectPreviewModal';
 
 const projects = [
   {
@@ -84,6 +85,7 @@ const projects = [
 ];
 
 export default function Projects() {
+  const [previewProject, setPreviewProject] = useState(null);
   const scrollContainerRef = useRef(null);
 
   const scroll = (direction) => {
@@ -182,24 +184,36 @@ export default function Projects() {
                     </h3>
                   </div>
 
-                  {/* Action Buttons: Live Demo and GitHub */}
+                  {/* Action Buttons: Preview, Live Demo and GitHub */}
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
                     {project.liveDemoUrl && (
-                      <a 
-                        href={project.liveDemoUrl} 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 hover:border-cyan-400 transition-all hover:scale-105 shadow-sm"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5 text-cyan-400" />
-                        <span>Live demo</span>
-                      </a>
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => setPreviewProject(project)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/50 hover:border-cyan-300 transition-all hover:scale-105 shadow-sm cursor-pointer"
+                          title="Interactive Live Preview"
+                        >
+                          <Eye className="w-3.5 h-3.5 text-cyan-400" />
+                          <span>Preview</span>
+                        </button>
+                        <a 
+                          href={project.liveDemoUrl} 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 hover:border-slate-500 transition-all hover:scale-105 shadow-sm"
+                          title="Open live website in new tab"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+                          <span>Live site</span>
+                        </a>
+                      </>
                     )}
                     {project.githubUrl && (
-                      <a 
-                        href={project.githubUrl} 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-slate-500 transition-all hover:scale-105 shadow-sm"
                       >
                         <FaGithub className="w-3.5 h-3.5 text-slate-300" />
@@ -242,6 +256,9 @@ export default function Projects() {
           })}
         </div>
       </div>
+
+      {/* Interactive Project Preview Modal */}
+      <ProjectPreviewModal project={previewProject} onClose={() => setPreviewProject(null)} />
     </motion.section>
   );
 }
