@@ -144,6 +144,10 @@ export default function Projects() {
           <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
         </button>
 
+        {/* Edge Shade Gradient Overlays */}
+        <div className="pointer-events-none absolute -right-1 sm:right-0 top-0 bottom-6 w-20 sm:w-32 md:w-48 bg-gradient-to-l from-[#111620] via-[#111620]/90 to-transparent z-10" />
+        <div className="pointer-events-none absolute -left-1 sm:left-0 top-0 bottom-6 w-12 sm:w-20 md:w-28 bg-gradient-to-r from-[#111620] via-[#111620]/80 to-transparent z-10" />
+
         <div
           ref={scrollContainerRef}
           className="flex overflow-x-auto gap-6 pb-12 pt-4 px-2 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
