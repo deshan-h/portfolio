@@ -102,7 +102,7 @@ export default function Hero() {
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
           </div>
-          <div className="relative z-10 w-full aspect-square flex items-end justify-center translate-y-4 lg:translate-y-8 drop-shadow-2xl group">
+          <div className="relative z-10 w-full aspect-square flex items-end justify-center drop-shadow-2xl group overflow-hidden">
             <div className="absolute inset-0 flex flex-col items-center justify-center text-purple-400 z-0 opacity-0 group-hover:opacity-100">
               <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-user mb-2 opacity-50">
                 <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
@@ -112,14 +112,14 @@ export default function Hero() {
             <img 
               src={profilePic} 
               alt="Deshan Hettiarachchi" 
-              className="w-full h-full object-contain object-bottom relative z-10 scale-[1.65] lg:scale-[1.8] brightness-75 contrast-[1.05] [-webkit-mask-image:linear-gradient(to_top,transparent_2%,black_20%)] [mask-image:linear-gradient(to_top,transparent_2%,black_20%)]"
+              className="w-full h-full object-contain object-bottom relative z-10 scale-[1.25] lg:scale-[1.3] origin-bottom brightness-75 contrast-[1.05] [-webkit-mask-image:linear-gradient(to_top,transparent_0%,black_18%)] [mask-image:linear-gradient(to_top,transparent_0%,black_18%)]"
             />
           </div>
         </motion.div>
       </div>
 
       {/* Bottom Row: Full-Width 3-Column Bento Highlights for Paragraphs 3, 4 & 5 */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-8 lg:pt-12">
         {/* Highlight 1: Education & Product Bootcamp (Paragraph 3) */}
         <div className="p-6 rounded-2xl bg-gradient-to-b from-[#151c28]/90 to-[#0e131d]/95 border border-slate-800/80 backdrop-blur-md relative overflow-hidden group hover:border-cyan-500/40 hover:shadow-[0_0_25px_rgba(6,182,212,0.1)] transition-all duration-300 flex flex-col justify-between">
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-500 to-blue-500 opacity-40 group-hover:opacity-100 transition-opacity"></div>
