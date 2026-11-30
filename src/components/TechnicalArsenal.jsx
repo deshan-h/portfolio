@@ -6,8 +6,7 @@ import {
   Database, 
   Cloud, 
   Sparkles, 
-  Terminal,
-  Zap
+  Terminal
 } from 'lucide-react';
 import { 
   SiPhp, 
@@ -42,18 +41,6 @@ import {
   SiGithubcopilot 
 } from 'react-icons/si';
 import { FaCss3Alt } from 'react-icons/fa6';
-
-const coreCompetencies = [
-  "Full-Stack Development",
-  "REST API Design",
-  "Database Optimization & Architecture",
-  "CI/CD Automation",
-  "Real-Time Systems (WebSockets)",
-  "System Performance Tuning",
-  "Agile / Scrum",
-  "Cross-Functional Team Leadership",
-  "Technical Mentorship"
-];
 
 const skillCategories = [
   {
@@ -165,35 +152,14 @@ export default function TechnicalArsenal() {
 
   return (
     <section id="skills" className="space-y-10">
-      {/* Header and Core Competencies */}
-      <div className="space-y-6">
-        <div className="text-center sm:text-left">
-          <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
-            Technical Arsenal
-          </h2>
-          <p className="text-slate-400 text-sm md:text-base mt-2 max-w-2xl mx-auto sm:mx-0">
-            Battle-tested production technologies, core frameworks, and specialized tools I leverage to build web platforms and systems.
-          </p>
-        </div>
-
-        {/* Core Competencies Quick-Pills from CV */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-cyan-500/5 via-[#151c28]/70 to-purple-500/5 border border-slate-800/80 backdrop-blur-md">
-          <div className="text-xs uppercase font-bold tracking-widest text-slate-400 mb-3 text-center sm:text-left flex items-center justify-center sm:justify-start gap-2">
-            <Zap className="w-3.5 h-3.5 text-cyan-400" />
-            Core Architectural Competencies
-          </div>
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-2.5">
-            {coreCompetencies.map((comp, cIdx) => (
-              <span 
-                key={cIdx}
-                className="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-[#111722]/90 text-slate-200 border border-slate-700/60 hover:border-cyan-400/50 hover:text-cyan-300 hover:shadow-[0_0_15px_rgba(34,211,238,0.15)] transition-all duration-200 shadow-sm flex items-center gap-2"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/80"></span>
-                {comp}
-              </span>
-            ))}
-          </div>
-        </div>
+      {/* Header */}
+      <div className="text-center sm:text-left space-y-2">
+        <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
+          Skills
+        </h2>
+        <p className="text-slate-400 text-sm md:text-base max-w-2xl mx-auto sm:mx-0">
+          Technologies I use to build web platforms and systems.
+        </p>
       </div>
 
       <motion.div 
