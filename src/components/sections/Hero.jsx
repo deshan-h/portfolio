@@ -48,12 +48,6 @@ export default function Hero({ onOpenCv }) {
               <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#151c28] text-cyan-300 border border-cyan-500/30">
                 React
               </span>
-              <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#151c28] text-amber-300 border border-amber-500/30">
-                Cloudflare
-              </span>
-              <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#151c28] text-emerald-300 border border-emerald-500/30">
-                Supabase
-              </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-6 mt-4 pb-6 border-b border-slate-800/50">

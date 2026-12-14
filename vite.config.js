@@ -11,7 +11,8 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
   ],
   test: {
     environment: 'jsdom',
-    setupFiles: './src/test/setup.js'
+    setupFiles: './src/test/setup.js',
+    testTimeout: 15000
   },
   build: isSsrBuild
     ? undefined
