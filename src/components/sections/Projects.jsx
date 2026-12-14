@@ -1,22 +1,37 @@
 import { useState, lazy, Suspense } from 'react';
-import { ExternalLink, Code2, Eye, Layers, FolderGit2 } from 'lucide-react';
+import { ExternalLink, Code2, Eye, FolderGit2, ZoomIn, Download } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { m } from 'framer-motion';
-import { featuredProjects, archiveProjects } from '../../data/projects';
+import { getFeaturedProjects, getCommunityProjects } from '../../data/projects';
+import { siteConfig } from '../../config/site';
 import { trackClarityEvent } from '../../utils/clarity';
 import ErrorBoundary from '../common/ErrorBoundary';
 import SectionHeader from '../common/SectionHeader';
+import PhotoLightbox from '../modals/PhotoLightbox';
 
 const ProjectPreviewModal = lazy(() => import('../modals/ProjectPreviewModal'));
 
 export default function Projects() {
   const [previewProject, setPreviewProject] = useState(null);
   const [hasMountedPreview, setHasMountedPreview] = useState(false);
+  const [lightboxItem, setLightboxItem] = useState(null);
+
+  const featuredProjects = getFeaturedProjects();
+  const communityProjects = getCommunityProjects();
 
   const openPreview = (project) => {
     setHasMountedPreview(true);
     setPreviewProject(project);
     trackClarityEvent('project_preview_opened');
+  };
+
+  const openShowcase = (project) => {
+    setLightboxItem({
+      src: project.image,
+      alt: project.imageAlt || project.title,
+      title: project.title
+    });
+    trackClarityEvent('project_showcase_opened');
   };
 
   const container = {
@@ -43,16 +58,17 @@ export default function Projects() {
       <m.div variants={item}>
         <SectionHeader
           title="Project Highlights"
-          subtitle="Production platforms and edge applications with interactive live previews"
+          subtitle="Production platforms, edge AI workflows, and open-source apps for the community"
           badge={
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-mono self-start sm:self-auto">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>{featuredProjects.length} Live Production Systems</span>
+              <span>Live Demos &amp; Open Source</span>
             </div>
           }
         />
       </m.div>
 
+      {/* Tier 1: Featured Production Spotlight (Split Top + Contributions Row) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 relative z-10">
         {featuredProjects.map((project) => (
           <m.div
@@ -62,8 +78,9 @@ export default function Projects() {
           >
             <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 opacity-30 group-hover:opacity-100 transition-opacity duration-500" />
 
-            <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-5">
-              <div className="space-y-2 flex-1 min-w-0">
+            {/* Top Split: Info & CTAs (Left) + Visual Mockup (Right) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center mb-7">
+              <div className="lg:col-span-7 space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-mono font-semibold rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
@@ -75,53 +92,82 @@ export default function Projects() {
                     </span>
                   )}
                 </div>
-                <h3 className="text-xl md:text-2xl font-bold bg-gradient-to-r from-white to-slate-200 group-hover:from-cyan-300 group-hover:to-blue-400 bg-clip-text text-transparent transition-all duration-300">
+
+                <h3 className="text-xl md:text-2xl lg:text-[26px] font-bold bg-gradient-to-r from-white to-slate-200 group-hover:from-cyan-300 group-hover:to-blue-400 bg-clip-text text-transparent transition-all duration-300">
                   {project.title}
                 </h3>
-              </div>
 
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
-                {project.liveDemoUrl && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => openPreview(project)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/50 hover:border-cyan-300 transition-all hover:scale-105 shadow-sm cursor-pointer"
-                      title="Interactive Live Preview"
-                    >
-                      <Eye className="w-3.5 h-3.5 text-cyan-400" />
-                      <span>Preview</span>
-                    </button>
+                <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                  {project.liveDemoUrl && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => openPreview(project)}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/50 hover:border-cyan-300 transition-all hover:scale-105 shadow-sm cursor-pointer"
+                        title="Interactive Live Preview"
+                      >
+                        <Eye className="w-3.5 h-3.5 text-cyan-400" />
+                        <span>Preview</span>
+                      </button>
+                      <a
+                        href={project.liveDemoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-slate-500 transition-all hover:scale-105 shadow-sm"
+                        title="Open live website in new tab"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5 text-slate-300" />
+                        <span>Live site</span>
+                      </a>
+                    </>
+                  )}
+                  {project.githubUrl && (
                     <a
-                      href={project.liveDemoUrl}
+                      href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-slate-500 transition-all hover:scale-105 shadow-sm"
-                      title="Open live website in new tab"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-slate-500 transition-all hover:scale-105 shadow-sm"
                     >
-                      <ExternalLink className="w-3.5 h-3.5 text-slate-300" />
-                      <span>Live site</span>
+                      <FaGithub className="w-3.5 h-3.5 text-slate-300" />
+                      <span>GitHub</span>
                     </a>
-                  </>
-                )}
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-slate-500 transition-all hover:scale-105 shadow-sm"
-                  >
-                    <FaGithub className="w-3.5 h-3.5 text-slate-300" />
-                    <span>GitHub</span>
-                  </a>
-                )}
+                  )}
+                </div>
               </div>
+
+              {project.image && (
+                <div className="lg:col-span-5">
+                  <button
+                    type="button"
+                    onClick={() => openShowcase(project)}
+                    aria-label={`View ${project.title} showcase graphic`}
+                    className="relative w-full aspect-video rounded-xl overflow-hidden border border-cyan-500/25 hover:border-cyan-400/70 transition-all duration-300 shadow-xl bg-[#0d1117] group/thumb cursor-pointer block"
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      width="1024"
+                      height="576"
+                      className="w-full h-full object-cover group-hover/thumb:scale-[1.03] transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-slate-950/85 text-cyan-200 border border-cyan-400/40 backdrop-blur-md">
+                        <ZoomIn className="w-3.5 h-3.5" />
+                        <span>Enlarge</span>
+                      </span>
+                    </div>
+                  </button>
+                </div>
+              )}
             </div>
 
-            <p className="text-slate-300 text-sm md:text-base leading-relaxed mb-6 max-w-4xl">
-              {project.description}
-            </p>
-
+            {/* Contributions */}
             <div className="mb-6 flex-1">
               <h4 className="text-xs font-semibold text-slate-400 mb-3.5 uppercase tracking-wider flex items-center gap-2">
                 <Code2 className="w-4 h-4 text-cyan-400" />
@@ -168,48 +214,138 @@ export default function Projects() {
         ))}
       </div>
 
+      {/* Tier 2: Free & Open-Source Apps for the Community (16:9 Visual Cards) */}
       <m.div variants={item} className="pt-4 space-y-5 relative z-10">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-lg font-bold text-slate-300 flex items-center gap-2">
-            <FolderGit2 className="w-5 h-5 text-slate-400" />
-            <span>Earlier &amp; Academic Systems</span>
+          <h3 className="text-lg font-bold text-slate-200 flex items-center gap-2">
+            <FolderGit2 className="w-5 h-5 text-cyan-400" />
+            <span>Free &amp; Open-Source Apps for the Community</span>
           </h3>
-          <span className="text-xs font-mono text-slate-400 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 text-slate-400" />
-            {archiveProjects.length} Foundation Projects
-          </span>
+          <a
+            href={siteConfig.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-mono text-cyan-300 hover:text-cyan-200 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 hover:border-cyan-500/40 inline-flex items-center gap-1.5 transition-colors"
+          >
+            <FaGithub className="w-3.5 h-3.5" />
+            <span>github.com/deshan-h</span>
+          </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {archiveProjects.map((project) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {communityProjects.map((project) => (
             <div
               key={project.title}
-              className="h-full bg-[#151b23]/70 border border-slate-800/80 hover:border-slate-700 transition-colors rounded-xl p-5 flex flex-col justify-between"
+              className="h-full bg-gradient-to-b from-[#151c28]/95 to-[#0f141e]/95 border border-slate-800/90 hover:border-cyan-500/45 transition-all duration-300 rounded-2xl p-4 sm:p-5 flex flex-col justify-between group shadow-lg hover:shadow-[0_0_25px_rgba(34,211,238,0.1)]"
             >
               <div>
-                <span className="inline-block px-2.5 py-0.5 mb-3 text-[11px] font-medium rounded-full bg-[#111620] text-slate-300 border border-slate-800">
-                  {project.badge}
-                </span>
-                <h4 className="text-base font-bold text-slate-100 mb-2">
+                {/* 16:9 Showcase Image Header */}
+                {project.image && (
+                  <button
+                    type="button"
+                    onClick={() => openShowcase(project)}
+                    aria-label={`View ${project.title} showcase graphic`}
+                    className="relative w-full aspect-video rounded-xl overflow-hidden border border-slate-800/90 group-hover:border-cyan-500/35 bg-[#0d1117] mb-4 cursor-pointer block group/thumb"
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      width="1000"
+                      height="563"
+                      className="w-full h-full object-cover group-hover/thumb:scale-[1.04] transition-transform duration-500"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0f141e]/80 to-transparent pointer-events-none" />
+                    <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-slate-950/85 text-emerald-300 border border-emerald-500/35 backdrop-blur-md">
+                      {project.statusLabel}
+                    </span>
+                    <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-slate-950/85 text-cyan-200 border border-cyan-400/40 backdrop-blur-md">
+                        <ZoomIn className="w-3.5 h-3.5" />
+                        <span>Zoom</span>
+                      </span>
+                    </div>
+                  </button>
+                )}
+
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="inline-block px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-[#111620] text-cyan-300 border border-cyan-500/25">
+                    {project.badge}
+                  </span>
+                </div>
+
+                <h4 className="text-lg font-bold text-slate-100 group-hover:text-cyan-300 transition-colors mb-2">
                   {project.title}
                 </h4>
-                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">
+                <p className="text-slate-300 text-sm leading-relaxed mb-4">
                   {project.description}
-                </p>
-                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed border-l-2 border-slate-700 pl-3 mb-5">
-                  {project.highlight}
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-1.5 mt-auto pt-3 border-t border-slate-800/70">
-                {project.tech.map((techItem) => (
-                  <span
-                    key={techItem}
-                    className="px-2.5 py-1 text-[11px] font-mono font-medium bg-[#111620] text-slate-300 rounded-md border border-slate-800"
-                  >
-                    {techItem}
-                  </span>
-                ))}
+              <div className="space-y-4 mt-auto">
+                {/* Action Buttons Row */}
+                <div className="flex flex-wrap items-center gap-2">
+                  {project.liveDemoUrl && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => openPreview(project)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/45 hover:border-cyan-300 transition-colors cursor-pointer"
+                        title="Interactive Live Preview"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>Preview</span>
+                      </button>
+                      <a
+                        href={project.liveDemoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-slate-500 transition-colors"
+                        aria-label={`Open ${project.title} live site`}
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>Live site</span>
+                      </a>
+                    </>
+                  )}
+                  {project.releaseUrl && (
+                    <a
+                      href={project.releaseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/45 hover:border-cyan-300 transition-colors"
+                      aria-label={`Download ${project.title} v1.0.0 release`}
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>v1.0.0</span>
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-slate-500 transition-colors"
+                      aria-label={`View ${project.title} on GitHub`}
+                    >
+                      <FaGithub className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
+                    </a>
+                  )}
+                </div>
+
+                {/* Tech Stack Chips */}
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-800/70">
+                  {project.tech.map((techItem) => (
+                    <span
+                      key={techItem}
+                      className="px-2.5 py-1 text-[11px] font-mono font-medium bg-[#111620] text-slate-300 rounded-md border border-slate-800"
+                    >
+                      {techItem}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           ))}
@@ -223,6 +359,16 @@ export default function Projects() {
           </Suspense>
         </ErrorBoundary>
       )}
+
+      <PhotoLightbox
+        isOpen={Boolean(lightboxItem)}
+        onClose={() => setLightboxItem(null)}
+        src={lightboxItem?.src}
+        alt={lightboxItem?.alt}
+        label={lightboxItem?.title}
+        caption={lightboxItem?.title}
+        maxWidthClass="max-w-4xl"
+      />
     </m.section>
   );
 }

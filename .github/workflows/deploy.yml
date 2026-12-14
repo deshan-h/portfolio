@@ -55,6 +55,9 @@ jobs:
           VITE_TIKTOK_URL: ${{ vars.VITE_TIKTOK_URL }}
           VITE_EDUHUB_URL: ${{ vars.VITE_EDUHUB_URL }}
           VITE_DIGITAL_HUB_URL: ${{ vars.VITE_DIGITAL_HUB_URL }}
+          VITE_DOCNOOK_URL: ${{ vars.VITE_DOCNOOK_URL }}
+          VITE_ORBIT_GITHUB_URL: ${{ vars.VITE_ORBIT_GITHUB_URL }}
+          VITE_ORBIT_RELEASE_URL: ${{ vars.VITE_ORBIT_RELEASE_URL }}
           VITE_CURFOX_DEMO_URL: ${{ vars.VITE_CURFOX_DEMO_URL }}
         run: npm run build
 

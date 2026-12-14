@@ -32,7 +32,7 @@ export default function Hero({ onOpenCv }) {
             </div>
 
             <h1 className="font-bold tracking-tight pb-2 flex flex-col gap-1 md:gap-2">
-              <span className="text-3xl md:text-4xl lg:text-5xl text-slate-300">Full Stack</span>{' '}
+              <span className="text-3xl md:text-4xl lg:text-5xl text-slate-300">Full-Stack</span>{' '}
               <span className="text-4xl md:text-5xl lg:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 pb-2 pt-1">
                 Software Engineer
               </span>
@@ -47,6 +47,12 @@ export default function Hero({ onOpenCv }) {
               </span>
               <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#151c28] text-cyan-300 border border-cyan-500/30">
                 React
+              </span>
+              <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#151c28] text-amber-300 border border-amber-500/30">
+                Cloudflare
+              </span>
+              <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#151c28] text-emerald-300 border border-emerald-500/30">
+                Supabase
               </span>
             </div>
 
@@ -69,10 +75,10 @@ export default function Hero({ onOpenCv }) {
             <div id="about-details" className="pt-6 text-slate-300 text-base md:text-lg leading-relaxed bg-transparent">
               <div className="flex flex-col gap-3.5">
                 <p>
-                  I build <span className={highlightClass}>Laravel/Vue and React platforms</span> end-to-end — from database design and real-time APIs to CI/CD deployment. At Parallax Technologies, I cut order load time by <span className={highlightClass}>73% (15s to 4s)</span> on a 50M+ row multi-tenant MySQL database serving 2,000+ merchants.
+                  Full-stack engineer with <span className={highlightClass}>3.5+ years</span> building production web platforms with <span className={highlightClass}>Laravel, Vue.js and React</span>. Cut order load time by <span className={highlightClass}>73% (15s to 4s)</span> on a 50M-row multi-tenant database serving <span className={highlightClass}>2,000+ merchants</span>.
                 </p>
                 <p>
-                  Over the past <span className={highlightClass}>3.5+ years</span>, I progressed from intern to Associate Software Engineer and now ship edge-first PWAs on <span className={highlightClass}>Cloudflare Workers and Supabase</span> at DESH Digital Hub, while sharpening production <span className={highlightClass}>React and Node.js</span> system engineering at <span className={highlightClass}>STEMLink</span> as I seek my next full-time role.
+                  Now freelancing full-time (<span className={highlightClass}>DESH Digital Hub, Fiverr</span>) and completing a <span className={highlightClass}>Full-Stack Product Engineering</span> bootcamp at <span className={highlightClass}>STEMLink</span>.
                 </p>
               </div>
             </div>
@@ -123,7 +129,7 @@ export default function Hero({ onOpenCv }) {
               Academic &amp; Engineering Depth
             </div>
             <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-              <span className="text-white font-semibold">BSc in Information Technology</span> graduate (SIBA Campus, CGPA 3.13) with strong CS fundamentals, actively deepening clean <span className="text-cyan-300 font-semibold">React &amp; Node.js</span> product engineering at <span className="text-cyan-300 font-semibold">STEMLink</span>.
+              <span className="text-white font-semibold">BSc in Information Technology</span> from SIBA Campus (Oct 2023, CGPA 3.13/4.0), and completing a product engineering bootcamp in <span className="text-cyan-300 font-semibold">React, React Native and Node.js</span> at <span className="text-cyan-300 font-semibold">STEMLink</span>.
             </p>
           </div>
         </div>
@@ -136,7 +142,7 @@ export default function Hero({ onOpenCv }) {
               Core Stack &amp; Recognition
             </div>
             <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-              Production specialist in <span className="text-white font-semibold">Laravel, Vue.js, and React</span> with <span className="text-white font-semibold">MySQL, Supabase, and Redis</span> caching. Honored with the <span className="text-yellow-400 font-semibold">Star Performer Award</span> in Dec 2024.
+              Production specialist in <span className="text-white font-semibold">Laravel, Vue.js, and React</span> backed by <span className="text-white font-semibold">MySQL, Supabase, Redis, and Cloudflare</span>. Honored with the <span className="text-yellow-400 font-semibold">Star Performer Award</span> in Dec 2024.
             </p>
           </div>
         </div>
@@ -146,10 +152,10 @@ export default function Hero({ onOpenCv }) {
           <div>
             <div className="text-xs uppercase font-bold tracking-widest text-pink-400 mb-3 flex items-center gap-2">
               <Globe className="w-4 h-4 text-pink-400" />
-              Community &amp; Knowledge Sharing
+              Community &amp; Open Source
             </div>
             <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-              Creator behind <span className="text-white font-semibold">@desh_digital_hub</span> and <span className="text-emerald-300 font-semibold">DESH EduHub</span>, mentoring junior engineers and sharing developer tutorials with a growing Sri Lankan tech audience.
+              Creator behind <span className="text-white font-semibold">@desh_digital_hub</span> (<span className="text-pink-400 font-semibold">14,100+ followers</span>, <span className="text-red-400 font-semibold">350,000+ views</span>) and free community apps including <span className="text-emerald-300 font-semibold">DESH EduHub, DocNook, and DESH Orbit</span>.
             </p>
           </div>
         </div>

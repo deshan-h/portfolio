@@ -6,6 +6,7 @@ import { siteConfig } from '../../config/site';
 import { trackClarityEvent } from '../../utils/clarity';
 import SectionHeader from '../common/SectionHeader';
 
+// TODO: Add Fiverr profile URL to siteConfig and socialLinks if desired.
 const socialLinks = [
   {
     name: 'LinkedIn',

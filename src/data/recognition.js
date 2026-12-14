@@ -4,7 +4,7 @@ export const recognitionMetrics = [
   {
     icon: Zap,
     value: '73% Faster',
-    label: '15s to 4s order loads across 50M+ MySQL rows',
+    label: '15s to 4s order loads on 50M+ MySQL rows (~$80–120/mo saved)',
     color: 'text-amber-400'
   },
   {

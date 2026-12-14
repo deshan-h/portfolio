@@ -15,6 +15,7 @@ import {
   SiVuedotjs,
   SiReact,
   SiTailwindcss,
+  SiElectron,
   SiHtml5,
   SiMysql,
   SiPostgresql,
@@ -28,7 +29,6 @@ import {
   SiGithubactions,
   SiLinux,
   SiDigitalocean,
-  SiTermius,
   SiGit,
   SiSentry,
   SiFigma,
@@ -48,7 +48,7 @@ export const skillCategories = [
     skills: [
       { name: 'PHP', icon: SiPhp, color: 'text-[#8E94DF]', core: true },
       { name: 'JavaScript (ES6+)', icon: SiJavascript, color: 'text-[#F7DF1E]', core: true },
-      { name: 'TypeScript', icon: SiTypescript, color: 'text-[#60A5FA]' },
+      { name: 'TypeScript (learning)', icon: SiTypescript, color: 'text-[#60A5FA]' },
       { name: 'SQL', icon: Database, color: 'text-sky-400', core: true },
       { name: 'HTML5', icon: SiHtml5, color: 'text-[#E34F26]' },
       { name: 'CSS3', icon: FaCss3Alt, color: 'text-[#38BDF8]' }
@@ -67,8 +67,10 @@ export const skillCategories = [
       { name: 'Laravel', icon: SiLaravel, color: 'text-[#FF2D20]', core: true },
       { name: 'Vue.js', icon: SiVuedotjs, color: 'text-[#4FC08D]', core: true },
       { name: 'React', icon: SiReact, color: 'text-[#61DAFB]', core: true },
-      { name: 'Node.js', icon: SiNodedotjs, color: 'text-[#5FA04E]' },
+      { name: 'React Native (learning)', icon: SiReact, color: 'text-[#38BDF8]' },
+      { name: 'Node.js (learning)', icon: SiNodedotjs, color: 'text-[#5FA04E]' },
       { name: 'Tailwind CSS', icon: SiTailwindcss, color: 'text-[#06B6D4]', core: true },
+      { name: 'Electron', icon: SiElectron, color: 'text-[#47848F]' },
       { name: 'REST APIs', icon: Code2, color: 'text-indigo-400', core: true }
     ],
     color: 'text-emerald-400',
@@ -105,12 +107,12 @@ export const skillCategories = [
       { name: 'Jenkins', icon: SiJenkins, color: 'text-[#F87171]', core: true },
       { name: 'GitHub Actions', icon: SiGithubactions, color: 'text-[#60A5FA]', core: true },
       { name: 'Linux', icon: SiLinux, color: 'text-[#FCC624]', core: true },
-      { name: 'Termius', icon: SiTermius, color: 'text-[#00D2FF]' },
+      { name: 'Terminus', icon: Terminal, color: 'text-[#00D2FF]' },
       { name: 'Git', icon: SiGit, color: 'text-[#F05032]', core: true },
       { name: 'Sentry', icon: SiSentry, color: 'text-[#FF4081]' },
       { name: 'Vercel', icon: SiVercel, color: 'text-slate-100' },
       { name: 'Figma', icon: SiFigma, color: 'text-[#F24E1E]' },
-      { name: 'ClickUp', icon: SiClickup, color: 'text-[#A78BFA]' }
+      { name: 'ClickUp (task management)', icon: SiClickup, color: 'text-[#A78BFA]' }
     ],
     color: 'text-cyan-400',
     bg: 'bg-cyan-500/10',
@@ -123,11 +125,11 @@ export const skillCategories = [
     icon: Sparkles,
     colClass: 'md:col-span-2 lg:col-span-3',
     skills: [
-      { name: 'GitHub Copilot', icon: SiGithubcopilot, color: 'text-[#A855F7]' },
       { name: 'Cursor', icon: Terminal, color: 'text-[#00E5FF]' },
       { name: 'Google Antigravity', icon: SiGoogle, color: 'text-[#60A5FA]' },
       { name: 'Claude', icon: SiAnthropic, color: 'text-[#D97757]' },
-      { name: 'ChatGPT', icon: SiOpenai, color: 'text-[#10A37F]' }
+      { name: 'ChatGPT', icon: SiOpenai, color: 'text-[#10A37F]' },
+      { name: 'GitHub Copilot', icon: SiGithubcopilot, color: 'text-[#A855F7]' }
     ],
     color: 'text-purple-400',
     bg: 'bg-purple-500/10',

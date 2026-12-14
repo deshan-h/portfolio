@@ -1,6 +1,6 @@
-import { Briefcase, History, Award } from 'lucide-react';
+import { Briefcase, Award } from 'lucide-react';
 import { m } from 'framer-motion';
-import { engineeringRoles, earlyCareerRoles, getCarouselImages } from '../../data/experience';
+import { engineeringRoles, getCarouselImages } from '../../data/experience';
 import SectionHeader from '../common/SectionHeader';
 import TeamCarousel from './TeamCarousel';
 
@@ -75,7 +75,7 @@ export default function Experience() {
                     <span className={`text-xs md:text-sm font-bold text-transparent bg-clip-text bg-gradient-to-r ${style.dateGradient} font-mono tracking-tight whitespace-nowrap`}>
                       {role.period}
                     </span>
-                    <span className="text-xs text-slate-400 mt-1 leading-tight whitespace-nowrap">
+                    <span className="text-[11px] text-slate-400 mt-1 leading-snug">
                       {role.durationNote}
                     </span>
                   </div>
@@ -96,7 +96,7 @@ export default function Experience() {
                             )}
                           </span>
                           <span className={`sm:hidden text-xs ${style.mobileDate} font-mono`}>
-                            • {role.period}
+                            • {role.period} ({role.durationNote})
                           </span>
                         </div>
                       </div>
@@ -142,31 +142,6 @@ export default function Experience() {
 
         <TeamCarousel images={carouselImages} variants={item} />
       </div>
-
-      <m.div variants={item} className="pt-4 border-t border-slate-800/50 space-y-5">
-        <h3 className="text-lg font-bold text-slate-300 flex items-center gap-2">
-          <History className="w-5 h-5 text-slate-400" />
-          <span>Early Career &amp; Foundation</span>
-        </h3>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {earlyCareerRoles.map((role) => (
-            <div
-              key={role.title}
-              className="bg-slate-900/50 border border-slate-800/70 hover:border-slate-700 transition-colors p-5 rounded-xl flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                  <h4 className="text-base font-semibold text-slate-200">{role.title}</h4>
-                  <span className="text-xs font-mono text-slate-400 whitespace-nowrap">{role.period}</span>
-                </div>
-                <div className="text-xs font-medium text-slate-400 mb-3">{role.company}</div>
-              </div>
-              <p className="text-slate-300 text-sm leading-relaxed">{role.summary}</p>
-            </div>
-          ))}
-        </div>
-      </m.div>
     </m.section>
   );
 }

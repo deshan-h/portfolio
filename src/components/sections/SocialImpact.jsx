@@ -48,7 +48,7 @@ export default function SocialImpact() {
         />
       </m.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {socialImpactCards.map((card) => {
           const IconComponent = card.icon;
           return (
@@ -87,7 +87,9 @@ export default function SocialImpact() {
                   ) : (
                     <div className="text-3xl md:text-4xl font-extrabold font-mono text-white tabular-nums tracking-tight">
                       <AnimatedCounter to={card.counterTo} />
-                      {card.metricSuffix && <span className="text-pink-400">{card.metricSuffix}</span>}
+                      {card.metricSuffix && (
+                        <span className={card.metricSuffixClass || 'text-pink-400'}>{card.metricSuffix}</span>
+                      )}
                     </div>
                   )}
                   <div className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-slate-400 mt-1">

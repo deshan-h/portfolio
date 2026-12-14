@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { FaGraduationCap, FaCertificate } from 'react-icons/fa';
-import { Award, BookOpen, School, ZoomIn } from 'lucide-react';
+import { Award, BookOpen, ZoomIn } from 'lucide-react';
 import { m } from 'framer-motion';
-import { coursework, degreeInfo } from '../../data/education';
+import { coursework, degreeInfo, bootcampInfo } from '../../data/education';
 import PhotoLightbox from '../modals/PhotoLightbox';
 import SectionHeader from '../common/SectionHeader';
 
@@ -26,7 +26,7 @@ export default function Education() {
     >
       <SectionHeader
         title="Education"
-        subtitle="Computer science degree, continuous product engineering training, and academic foundations"
+        subtitle="Computer science degree and continuous full-stack product engineering training"
       />
 
       {/* Row 1: Integrated Degree Spotlight Card */}
@@ -114,67 +114,39 @@ export default function Education() {
         </div>
       </div>
 
-      {/* Row 2: Clean 2-Card Row */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#151c28]/95 to-[#0f141e]/95 border border-slate-800/90 hover:border-blue-500/40 transition-all duration-300 shadow-lg p-5 flex flex-col justify-between gap-4 group">
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue-500 via-purple-500 to-transparent opacity-40 group-hover:opacity-100 transition-opacity duration-500" />
+      {/* Row 2: STEMLink Bootcamp Card */}
+      <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#151c28]/95 to-[#0f141e]/95 border border-slate-800/90 hover:border-blue-500/40 transition-all duration-300 shadow-lg p-5 sm:p-6 group">
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue-500 via-purple-500 to-transparent opacity-40 group-hover:opacity-100 transition-opacity duration-500" />
 
-          <div>
-            <div className="flex items-center justify-between gap-2 mb-2.5">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/25 flex items-center justify-center shrink-0">
-                  <FaCertificate className="w-3.5 h-3.5 text-blue-400" />
-                </div>
-                <span className="text-xs font-mono text-blue-300 font-semibold">STEMLink</span>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-2 flex-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/25 flex items-center justify-center shrink-0">
+                <FaCertificate className="w-3.5 h-3.5 text-blue-400" />
               </div>
+              <span className="text-xs font-mono text-blue-300 font-semibold">{bootcampInfo.provider}</span>
               <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30 whitespace-nowrap">
-                Ongoing
+                {bootcampInfo.status}
               </span>
             </div>
 
-            <h3 className="font-bold text-white text-base mb-1.5">
-              Full-Stack Product Engineering Bootcamp
+            <h3 className="font-bold text-white text-base sm:text-lg">
+              {bootcampInfo.title}
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Applying clean architecture, REST API design, and production deployment best practices to build complete <span className="text-white font-medium">React and Node.js</span> systems.
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
+              {bootcampInfo.description}
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2 pt-3 border-t border-slate-800/80">
-            <span className="px-2.5 py-0.5 text-[11px] font-mono rounded-md bg-[#111620] text-blue-300 border border-slate-800">
-              React
-            </span>
-            <span className="px-2.5 py-0.5 text-[11px] font-mono rounded-md bg-[#111620] text-emerald-300 border border-slate-800">
-              Node.js
-            </span>
-          </div>
-        </div>
-
-        <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#151c28]/95 to-[#0f141e]/95 border border-slate-800/90 hover:border-emerald-500/40 transition-all duration-300 shadow-lg p-5 flex flex-col justify-between gap-4 group">
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-400 via-teal-500 to-transparent opacity-40 group-hover:opacity-100 transition-opacity duration-500" />
-
-          <div>
-            <div className="flex items-center justify-between gap-2 mb-2.5">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center shrink-0">
-                  <School className="w-3.5 h-3.5 text-emerald-400" />
-                </div>
-                <span className="text-xs font-mono text-emerald-300 font-semibold">Secondary Education</span>
-              </div>
-            </div>
-
-            <h3 className="font-bold text-white text-base mb-1.5">
-              St. Anne&apos;s College, Kurunegala
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Completed G.C.E. Advanced Level in the <span className="text-white font-medium">Technology Stream</span>, building early foundations in engineering technology and applied computing.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2 pt-3 border-t border-slate-800/80">
-            <span className="px-2.5 py-0.5 text-[11px] font-mono rounded-md bg-[#111620] text-emerald-300 border border-slate-800">
-              G.C.E. A/L (Technology Stream)
-            </span>
+          <div className="flex flex-wrap gap-2 shrink-0 md:self-end">
+            {bootcampInfo.tech.map((tech) => (
+              <span
+                key={tech}
+                className="px-3 py-1 text-xs font-mono rounded-lg bg-[#111620] text-blue-300 border border-slate-800"
+              >
+                {tech}
+              </span>
+            ))}
           </div>
         </div>
       </div>

@@ -17,6 +17,9 @@ export const siteConfig = {
   tiktokUrl: env.tiktokUrl,
   eduhubUrl: env.eduhubUrl,
   digitalHubUrl: env.digitalHubUrl,
+  docnookUrl: env.docnookUrl,
+  orbitGithubUrl: env.orbitGithubUrl,
+  orbitReleaseUrl: env.orbitReleaseUrl,
   curfoxDemoUrl: env.curfoxDemoUrl
 };
 

@@ -4,7 +4,15 @@ import { X } from 'lucide-react';
 import { m, AnimatePresence } from 'framer-motion';
 import { useAccessibleModal } from '../../hooks/useAccessibleModal';
 
-export default function PhotoLightbox({ isOpen, onClose, src, alt = 'Photo preview', label = 'Photo preview' }) {
+export default function PhotoLightbox({
+  isOpen,
+  onClose,
+  src,
+  alt = 'Photo preview',
+  label = 'Photo preview',
+  maxWidthClass = 'max-w-md',
+  caption = null
+}) {
   const modalRef = useRef(null);
   useAccessibleModal({ isOpen, onClose, containerRef: modalRef });
 
@@ -37,7 +45,7 @@ export default function PhotoLightbox({ isOpen, onClose, src, alt = 'Photo previ
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="relative z-10 max-h-[90vh] max-w-md w-full rounded-2xl overflow-hidden border border-slate-700/80 bg-[#0d1117] shadow-2xl focus:outline-none"
+            className={`relative z-10 max-h-[90vh] ${maxWidthClass} w-full rounded-2xl overflow-hidden border border-slate-700/80 bg-[#0d1117] shadow-2xl focus:outline-none flex flex-col`}
           >
             <button
               type="button"
@@ -50,10 +58,13 @@ export default function PhotoLightbox({ isOpen, onClose, src, alt = 'Photo previ
             <img
               src={src}
               alt={alt}
-              width="960"
-              height="1440"
-              className="w-full h-auto max-h-[88vh] object-contain"
+              className="w-full h-auto max-h-[84vh] object-contain"
             />
+            {caption && (
+              <div className="px-4 py-2.5 bg-[#0d1117] border-t border-slate-800/80 text-xs text-slate-300 font-medium truncate">
+                {caption}
+              </div>
+            )}
           </m.div>
         </m.div>
       )}

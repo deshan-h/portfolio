@@ -7,12 +7,17 @@ describe('Portfolio App', () => {
     render(<App />);
 
     expect(screen.getByRole('link', { name: /skip to main content/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1, name: /full stack software engineer/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /full[- ]stack software engineer/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: /^skills$/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: /^experience$/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: /project highlights/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: /^education$/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: /let's work together/i })).toBeInTheDocument();
+    expect(screen.getByText('TypeScript (learning)')).toBeInTheDocument();
+    expect(screen.getByText('React Native (learning)')).toBeInTheDocument();
+    expect(screen.getByText('Node.js (learning)')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 4, name: 'DocNook' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 4, name: 'DESH Orbit' })).toBeInTheDocument();
   });
 
   it('opens and closes the CV modal with accessible dialog semantics', async () => {
