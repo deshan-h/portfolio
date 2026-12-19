@@ -315,10 +315,10 @@ export default function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/45 hover:border-cyan-300 transition-colors"
-                      aria-label={`Download ${project.title} v1.0.0 release`}
+                      aria-label={`Download ${project.title} ${project.releaseLabel || project.statusLabel} release`}
                     >
                       <Download className="w-3.5 h-3.5" />
-                      <span>v1.0.0</span>
+                      <span>{project.releaseLabel || project.statusLabel}</span>
                     </a>
                   )}
                   {project.githubUrl && (

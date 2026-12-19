@@ -40,12 +40,12 @@ export const getCommunityProjects = () => {
   return [
     {
       title: 'DESH EduHub',
-      badge: 'Educational PWA',
+      badge: 'Free Platform',
       statusLabel: 'Live PWA',
       image: `${base}projects/desh-eduhub.webp`,
-      imageAlt: 'DESH EduHub educational resource platform showcase',
+      imageAlt: 'DESH Edu Hub — All-in-One Sri Lankan Past Papers and Term Test Hub',
       description:
-        'Free, ad-free past-paper platform for Sri Lankan students, with 5–6 new students and 10–20 paper downloads per day.',
+        'Free, ad-free Sinhala-medium past paper and term test hub covering Grade 5 Scholarship, Grades 1–11, O/L, A/L, and provincial papers, serving 5–6 new students and 10–20 downloads per day.',
       tech: ['Supabase', 'Cloudflare R2', 'pdf-lib', 'Vercel'],
       liveDemoUrl: siteConfig.eduhubUrl,
       // TODO: Add direct DESH EduHub GitHub repository URL if public.
@@ -57,10 +57,10 @@ export const getCommunityProjects = () => {
       badge: 'Browser-Based Toolkit',
       statusLabel: 'Live App',
       image: `${base}projects/docnook.webp`,
-      imageAlt: 'DocNook free browser-based PDF, print, OCR and QR toolkit',
+      imageAlt: 'DocNook — All-in-One Browser-Based PDF, Print, OCR and Image Utility Suite',
       description:
-        'Browser-based toolkit of 11 PDF, OCR, QR and print tools that runs 100% in the browser, so documents stay private.',
-      tech: ['PDF', 'OCR', 'QR', '100% Client-Side'],
+        'All-in-one suite of 12 free PDF, print, OCR, QR, and image tools (merge, sign, watermark, NIC/passport sheets, auto-crop, and compression) running 100% privately in the browser.',
+      tech: ['12 Free Tools', 'PDF & Print', 'OCR & QR', '100% Client-Side'],
       liveDemoUrl: siteConfig.docnookUrl,
       // TODO: Add direct DocNook GitHub repository URL if public.
       githubUrl: null,
@@ -69,12 +69,13 @@ export const getCommunityProjects = () => {
     {
       title: 'DESH Orbit',
       badge: 'Desktop Launcher',
-      statusLabel: 'v1.0.0',
+      statusLabel: 'v2.0',
+      releaseLabel: 'v2.0.0',
       image: `${base}projects/desh-orbit.webp`,
-      imageAlt: 'DESH Orbit radial desktop launcher showcase',
+      imageAlt: 'DESH Orbit v2.0 — Frosted Glass Radial Launcher and Quick System Suite',
       description:
-        'Desktop launcher that expands a floating bubble into a quarter-circle of frequently used apps.',
-      tech: ['Electron'],
+        'Frosted-glass Windows 10/11 radial desktop launcher with a 90° app wheel, 8 quick tools bar, clipboard history, and instant 0ms offline startup.',
+      tech: ['Electron', 'Windows 10/11', '100% Offline'],
       liveDemoUrl: null,
       githubUrl: siteConfig.orbitGithubUrl,
       releaseUrl: siteConfig.orbitReleaseUrl
